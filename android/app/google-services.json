@@ -1,0 +1,90 @@
+{
+  "project_info": {
+    "project_number": "168589841200",
+    "project_id": "tokhon-maps",
+    "storage_bucket": "tokhon-maps.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:168589841200:android:4c179f291d1c8c7a11eef5",
+        "android_client_info": {
+          "package_name": "com.gorideapp.driver"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "168589841200-5rprl8rlis01ps3uoretcm4j8btu97li.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCJ53AaUzTRvA2EYLeueQlXv5XgSf3L3xg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "168589841200-5rprl8rlis01ps3uoretcm4j8btu97li.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "168589841200-9tj9aq1h4qc4407ig7kr6a0lpgohc07c.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.ridedriver.app"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:168589841200:android:835b6b7c271137b111eef5",
+        "android_client_info": {
+          "package_name": "com.goridelagbeapp.customer"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "168589841200-krql9adv4dg1k82mivh7u9vjourhn7ms.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.goridelagbeapp.customer",
+            "certificate_hash": "e65bdace12d8320b441a6374101442d36131349c"
+          }
+        },
+        {
+          "client_id": "168589841200-5rprl8rlis01ps3uoretcm4j8btu97li.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCJ53AaUzTRvA2EYLeueQlXv5XgSf3L3xg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "168589841200-5rprl8rlis01ps3uoretcm4j8btu97li.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "168589841200-9tj9aq1h4qc4407ig7kr6a0lpgohc07c.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.ridedriver.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
