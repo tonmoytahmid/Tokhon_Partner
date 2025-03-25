@@ -15,8 +15,6 @@ class EditprofileView extends GetView<EditprofileController> {
   Widget build(BuildContext context) {
     UserModel user = Get.arguments["user"];
     var authenticateBy = Get.arguments["authenticateBy"];
-    print("======>edit profile");
-    print(user.gender);
     controller.setUser(user);
 
     return Scaffold(

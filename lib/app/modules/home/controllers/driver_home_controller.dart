@@ -9,6 +9,7 @@ import 'package:ridedriver/app/model/drivervehicles.dart';
 import 'package:ridedriver/app/model/normal_ride_request_model.dart';
 import 'package:ridedriver/app/model/services_model.dart';
 import 'package:ridedriver/app/modules/myvehicle/controllers/myvehicle_controller.dart';
+import 'package:ridedriver/app/widgets/map.dart/poly_line_controller.dart';
 import 'package:ridedriver/app/widgets/offer_price/offer_price_controller.dart';
 import 'package:http/http.dart' as http;
 import 'package:ridedriver/app/widgets/primary_btn.dart';
@@ -520,23 +521,24 @@ class DriverHomeController extends GetxController
         },
       );
 
-      debugPrint("Response Status: ${response.statusCode}");
-      debugPrint("Response Body: ${response.body}");
-
       if (response.statusCode == 200) {
         try {
           var decodedData = jsonDecode(response.body);
-
+          print("decodedData $decodedData");
           // Ensure response is a list
           if (decodedData is! List) {
             throw Exception(
                 "Unexpected response format: Expected List but got ${decodedData.runtimeType}");
           }
+          var firstRide = NormalRideRequest.fromJson(decodedData[0]);
+          print("Parsed Pickup Point: ${firstRide.pickupPoint}");
+          print("Parsed Destination: ${firstRide.destination}");
 
-          List<NormalRideRequest> rideList = decodedData
-              .map((ride) =>
-                  NormalRideRequest.fromJson(ride as Map<String, dynamic>))
-              .toList();
+          List<NormalRideRequest> rideList = decodedData.map((ride) {
+            print("ride details $ride");
+            return NormalRideRequest.fromJson(ride as Map<String, dynamic>);
+          }).toList();
+          print("ridelist details ${rideList[2].pickupPoint["latitude"]}");
 
           // Clear previous data and add new rides
           rideRequests.clear();

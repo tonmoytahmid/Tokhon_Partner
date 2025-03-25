@@ -34,8 +34,6 @@ class MyvehicleController extends GetxController {
         isLoading(false);
         globalController.storeVehicles(vehicles);
       } else {
-        debugPrint("body : ${response.body}");
-        debugPrint("body : ${response.statusCode}");
         Get.snackbar("Failed", "Try Again");
       }
     } finally {

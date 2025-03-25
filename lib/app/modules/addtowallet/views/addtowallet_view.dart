@@ -50,7 +50,7 @@ class AddToWalletView extends GetView<AddToWalletController> {
               keyboardType: TextInputType.number,
               textAlign: TextAlign.center,
               decoration: const InputDecoration(
-                  hintText: "\$100",
+                  hintText: "৳100",
                   hintStyle:
                       TextStyle(fontSize: 48, fontWeight: FontWeight.bold)),
               style: const TextStyle(fontSize: 48, fontWeight: FontWeight.bold),
@@ -64,7 +64,7 @@ class AddToWalletView extends GetView<AddToWalletController> {
               },
             ),
             Text(
-              'Available balance: \$${controller.balance.value}',
+              'Available balance: ৳${controller.balance.value}',
               style: const TextStyle(fontSize: 16, color: Colors.grey),
             ),
           ],
@@ -79,7 +79,7 @@ class AddToWalletView extends GetView<AddToWalletController> {
       runSpacing: 8,
       children: controller.amounts.map((amount) {
         return Obx(() => ChoiceChip(
-              label: Text('\$$amount'),
+              label: Text('৳$amount'),
               selected: controller.topUpValue.value == amount,
               onSelected: (selected) {
                 if (selected) {

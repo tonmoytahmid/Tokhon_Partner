@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ridedriver/app/Theme/colors.dart';
 import 'package:ridedriver/app/model/ride_sharing_model.dart';
+import 'package:ridedriver/app/widgets/map.dart/poly_line_controller.dart';
 
 import 'package:ridedriver/app/widgets/ride_info_card.dart';
 import '../../../../widgets/map.dart/polymap.dart';
@@ -432,13 +433,20 @@ class ViewOnMap extends StatelessWidget {
       body: SafeArea(
         child: Stack(
           children: [
-            PolyMap(
-              pickupLocation:
-                  "${request!.pickupPoint.lat},${request!.pickupPoint.lng}",
-              destination:
-                  "${request!.destinationPoint.lat},${request!.destinationPoint.lng}",
-              polyLineBuild: true,
-            ),
+            GetBuilder(
+                init: PolylineController(
+                    pickupLocation:
+                        "${request!.pickupPoint.lat},${request!.pickupPoint.lng}",
+                    destinationLocation:
+                        "${request!.destinationPoint.lat},${request!.destinationPoint.lng}"),
+                builder: (controller) => PolyMap()),
+            // PolyMap(
+            //   pickupLocation:
+            //       "${request!.pickupPoint.lat},${request!.pickupPoint.lng}",
+            //   destination:
+            //       "${request!.destinationPoint.lat},${request!.destinationPoint.lng}",
+            //   polyLineBuild: true,
+            // ),
             IconButton(
               // padding: const EdgeInsets.all(16),
               onPressed: () => Get.back(),

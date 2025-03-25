@@ -22,15 +22,16 @@ class SignupController extends GetxController {
   sendOTP() async {
     isLoading.value = true;
     try {
+      String validphoneNumber = phoneController.text.startsWith("0")
+          ? phoneController.text.substring(1)
+          : phoneController.text;
       var response = await http.post(
           Uri.parse(ApiConst.baseUrl + ApiConst.sendOTP),
-          body:
-              jsonEncode({"phone_number": countryCode + phoneController.text}),
+          body: jsonEncode({"phone_number": countryCode + validphoneNumber}),
           headers: {"Content-Type": "application/json"});
-
       if (response.statusCode == 200 || response.statusCode == 202) {
         Get.toNamed(Routes.OTPVERIFY,
-            arguments: countryCode + phoneController.text);
+            arguments: countryCode + validphoneNumber);
       }
     } catch (e) {
       Get.snackbar("Failed", "Failed to send OTP");

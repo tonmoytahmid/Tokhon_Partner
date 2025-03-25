@@ -21,11 +21,12 @@ class SignupView extends GetView<SignupController> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              "Join Us via Phone Number",
+              "Login",
               style: Theme.of(context).textTheme.titleLarge,
             ),
             Text(
               "We will text a message to verify your phone number",
+              textAlign: TextAlign.center,
               style: Theme.of(context)
                   .textTheme
                   .bodyMedium!
@@ -40,9 +41,6 @@ class SignupView extends GetView<SignupController> {
               text: "Phone Number",
               icon: CountryCodePicker(
                 onChanged: (value) {
-                  debugPrint(value.dialCode);
-                  debugPrint(value.name);
-                  debugPrint(value.flagUri);
                   controller.countryCode = value.dialCode!;
                 },
                 initialSelection: 'BD',
@@ -51,6 +49,9 @@ class SignupView extends GetView<SignupController> {
                 showCountryOnly: false,
                 showOnlyCountryWhenClosed: false,
                 alignLeft: false,
+                countryFilter: [
+                  'BD',
+                ],
               ),
             ),
             const SizedBox(

@@ -20,7 +20,6 @@ class MyvehicleView extends GetView<MyvehicleController> {
         onPressed: () async {
           // Navigate to ADDVEHICLE screen and expect a Vehicle? type result
           var vehicle = await Get.toNamed(Routes.ADDVEHICLE);
-          debugPrint("vehicle is $vehicle");
           if (vehicle != null) {
             controller.vehicles.add(vehicle);
             Get.find<GlobalController>().myVehicles.add(vehicle);
@@ -59,7 +58,7 @@ class MyvehicleView extends GetView<MyvehicleController> {
                 child: ListView.builder(
                   shrinkWrap: true,
                   itemCount: controller.isLoading.value
-                      ? 4
+                      ? 0
                       : controller.vehicles.length,
                   itemBuilder: (context, index) {
                     if (controller.isLoading.value) {
@@ -84,7 +83,7 @@ class MyvehicleView extends GetView<MyvehicleController> {
                     } else {
                       DriverVehicle vehicle = controller.vehicles[index];
                       return ListTile(
-                        title: Text(vehicle.vehicleDetails.number),
+                        title: Text(vehicle.vehicleTypeName ?? "Unknown"),
                         subtitle: Text("status: ${vehicle.status}"),
                         leading: ClipRRect(
                           borderRadius: BorderRadius.circular(100),

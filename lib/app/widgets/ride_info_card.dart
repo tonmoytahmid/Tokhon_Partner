@@ -176,7 +176,7 @@ class PickDest extends StatelessWidget {
             SizedBox(
               width: MediaQuery.of(context).size.width * 0.6,
               child: Text(departureLocation,
-                  softWrap: true, overflow: TextOverflow.ellipsis),
+                  softWrap: true, overflow: TextOverflow.visible),
             )
           ],
         ),
@@ -196,7 +196,7 @@ class PickDest extends StatelessWidget {
             SizedBox(
               width: MediaQuery.of(context).size.width * 0.6,
               child: Text(arrivalLocation,
-                  softWrap: true, overflow: TextOverflow.ellipsis),
+                  softWrap: true, overflow: TextOverflow.visible),
             ),
           ],
         ),

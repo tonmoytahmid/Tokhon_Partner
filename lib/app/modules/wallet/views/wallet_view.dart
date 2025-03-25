@@ -53,13 +53,13 @@ class WalletView extends GetView<WalletController> {
             ),
             const SizedBox(height: 8),
             Obx(() => Text(
-                  '\$${controller.walletBalance.value.toStringAsFixed(2)}',
+                  '৳${controller.walletBalance.value.toStringAsFixed(2)}',
                   style: const TextStyle(
                       fontSize: 32, fontWeight: FontWeight.bold),
                 )),
             const SizedBox(height: 8),
             const Text(
-              'GoRide Wallet',
+              'Tokhon partner Wallet',
               style: TextStyle(fontSize: 16, color: greyColor),
             ),
           ],
@@ -99,7 +99,7 @@ class WalletView extends GetView<WalletController> {
                     icon: Icons.add_circle_outline,
                     title: transaction.description,
                     date: transaction.createdAt.toLocal().toString(),
-                    amount: '\$${transaction.amount}',
+                    amount: '৳${transaction.amount}',
                     paymentMethod: transaction.paymentMethod,
                     context: context,
                   );

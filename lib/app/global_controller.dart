@@ -3,6 +3,7 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:hive/hive.dart';
 import 'package:ridedriver/app/model/user_model.dart';
 import 'package:ridedriver/app/routes/app_pages.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -14,7 +15,7 @@ import 'model/services_model.dart';
 
 class GlobalController extends GetxController {
   late SharedPreferences prefs;
-
+  final box = Hive.box("driver");
   // var isDriverMode = false.obs; // Observable variable
   RxList<DriverVehicle> myVehicles = <DriverVehicle>[].obs;
   Rx<DriverVehicle?> vehicle = Rx<DriverVehicle?>(null);
@@ -225,5 +226,27 @@ class GlobalController extends GetxController {
   void logOut() {
     prefs.clear();
     Get.offAllNamed(Routes.SIGNUP);
+  }
+
+  Future<void> deleteAccount() async {
+    try {
+      final response = await http.delete(
+        Uri.parse('${ApiConst.baseUrl}/api/user/users/${user.userId}'),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $jwtToken',
+        },
+      );
+      print("======> ${response.statusCode}");
+      if (response.statusCode == 200) {
+        prefs.clear();
+        Get.offAllNamed(Routes.SIGNUP);
+        box.delete("driver");
+      } else {
+        throw Exception('Failed to delete account');
+      }
+    } catch (e) {
+      rethrow;
+    }
   }
 }

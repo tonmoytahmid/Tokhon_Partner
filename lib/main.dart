@@ -5,7 +5,6 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 
 import 'package:hive_flutter/hive_flutter.dart';
-
 import 'app/Theme/theme.dart';
 import 'app/global_controller.dart';
 import 'app/routes/app_pages.dart';

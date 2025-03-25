@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:ridedriver/app/Theme/colors.dart';
 import 'package:ridedriver/app/global_controller.dart';
 import 'package:ridedriver/app/modules/editprofile/controllers/editprofile_controller.dart';
+import 'package:ridedriver/app/widgets/alert_dialog.dart';
 import 'package:ridedriver/const/const.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -58,8 +59,18 @@ class MyaccountView extends GetView<MyaccountController> {
           _buildListTile(Icons.logout, 'Logout', () {
             globalController.logOut();
           }),
-          _buildListTile(Icons.delete_forever, 'Delete Account', () {
+          _buildListTile(Icons.delete_forever, 'Delete Account', () async {
             // Handle delete account
+            print("Delete Account");
+            showDialog(
+                context: context,
+                builder: (context) {
+                  return customalertDialog(context, "Delete Account",
+                      "Are you sure you want to delete your account?",
+                      () async {
+                    await globalController.deleteAccount();
+                  });
+                });
           }),
         ],
       ),

@@ -1,5 +1,7 @@
 // ignore_for_file: overridden_fields
 
+import 'dart:convert';
+
 import 'package:ridedriver/app/model/user_model.dart';
 
 import 'combinedride.dart';
@@ -79,6 +81,12 @@ class NormalRideRequest extends Ride {
           time: time,
         );
   factory NormalRideRequest.fromJson(Map<String, dynamic> json) {
+    Map<String, dynamic>? pickupPointData = json['pickup_point'] is String
+        ? jsonDecode(json['pickup_point'])
+        : json['pickup_point'];
+    Map<String, dynamic>? destinationData = json['destination'] is String
+        ? jsonDecode(json['destination'])
+        : json['destination'];
     return NormalRideRequest(
       id: json['id'],
       userId: json['user_id'] == null
@@ -86,12 +94,26 @@ class NormalRideRequest extends Ride {
           : int.tryParse(json['user_id'].toString()),
       serviceId: json['service_id']?.toString(),
       vehicleType: json['vehicle_type']?.toString(),
-      pickupPoint: json['pickup_point'] is Map<String, dynamic>
-          ? Map<String, double>.from(json['pickup_point'])
+
+      pickupPoint: pickupPointData != null
+          ? {
+              'latitude': pickupPointData['latitude']?.toDouble() ?? 0.0,
+              'longitude': pickupPointData['longitude']?.toDouble() ?? 0.0,
+            }
           : {},
-      destination: json['destination'] is Map<String, dynamic>
-          ? Map<String, double>.from(json['destination'])
+
+      destination: destinationData != null
+          ? {
+              'latitude': destinationData['latitude']?.toDouble() ?? 0.0,
+              'longitude': destinationData['longitude']?.toDouble() ?? 0.0,
+            }
           : {},
+      // pickupPoint: json['pickup_point'] is Map<String, dynamic>
+      //     ? Map<String, double>.from(json['pickup_point'])
+      //     : {},
+      // destination: json['destination'] is Map<String, dynamic>
+      //     ? Map<String, double>.from(json['destination'])
+      //     : {},
       pickupPlace: json['pickup_place'] ?? "Unknown",
       destinationPlace: json['destination_place'] ?? "Unknown",
       userName: json['user_name'],

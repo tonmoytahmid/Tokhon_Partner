@@ -24,15 +24,12 @@ class AddToWalletController extends GetxController {
   }
 
   final List<double> amounts = [
-    5.00,
-    10.00,
-    20.00,
-    25.00,
-    50.00,
-    75.00,
-    100.00,
-    150.00,
-    200.00
+    500,
+    1000,
+    1500,
+    2000,
+    2500,
+    3000,
   ];
 
   void updateTopUpAmount(double amount) {
