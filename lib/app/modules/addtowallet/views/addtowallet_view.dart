@@ -55,12 +55,25 @@ class AddToWalletView extends GetView<AddToWalletController> {
                       TextStyle(fontSize: 48, fontWeight: FontWeight.bold)),
               style: const TextStyle(fontSize: 48, fontWeight: FontWeight.bold),
               onChanged: (value) {
-                // Sanitize the input value
                 final sanitizedValue = value.replaceAll(RegExp(r'[^\d.]'), '');
+
                 if (sanitizedValue.isNotEmpty &&
                     double.tryParse(sanitizedValue) != null) {
                   controller.setTopUpValue(double.parse(sanitizedValue));
+
+                  controller.topUpController.value = TextEditingValue(
+                    text: "৳ $sanitizedValue",
+                    selection: TextSelection.collapsed(
+                      offset: sanitizedValue.length + 2,
+                    ),
+                  );
                 }
+                // Sanitize the input value
+                // final sanitizedValue = value.replaceAll(RegExp(r'[^\d.]'), '');
+                // if (sanitizedValue.isNotEmpty &&
+                //     double.tryParse(sanitizedValue) != null) {
+                //   controller.setTopUpValue(double.parse(sanitizedValue));
+                // }
               },
             ),
             Text(

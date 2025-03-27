@@ -230,6 +230,7 @@ class GlobalController extends GetxController {
 
   Future<void> deleteAccount() async {
     try {
+      print(user.userId);
       final response = await http.delete(
         Uri.parse('${ApiConst.baseUrl}/api/user/users/${user.userId}'),
         headers: {

@@ -14,9 +14,15 @@ class AddToWalletController extends GetxController {
     super.onInit();
     // Bind the text controller to the observable
     ever(topUpValue, (value) {
-      topUpController.text = '\$$value';
+      topUpController.text = '৳$value';
     });
     balance.value = globalController.user.walletBalance!.toInt();
+  }
+
+  @override
+  void dispose() {
+    topUpController.dispose();
+    super.dispose();
   }
 
   void setTopUpValue(double value) {

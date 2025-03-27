@@ -71,25 +71,25 @@ class SignupView extends GetView<SignupController> {
             const SizedBox(
               height: 15,
             ),
-            Text(
-              "Or login with",
-              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                    color: darkGreyColor,
-                  ),
-            ),
-            const SizedBox(
-              height: 15,
-            ),
-            SecondaryBtn(
-                icon: "assets/icon/google.png",
-                text: "Continue with Google",
-                isActive: true,
-                onPress: () {
-                  controller.signInWithGoogle();
-                },
-                isLoading: false,
-                height: 54,
-                width: width),
+            // Text(
+            //   "Or login with",
+            //   style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+            //         color: darkGreyColor,
+            //       ),
+            // ),
+            // const SizedBox(
+            //   height: 15,
+            // ),
+            // SecondaryBtn(
+            //     icon: "assets/icon/google.png",
+            //     text: "Continue with Google",
+            //     isActive: true,
+            //     onPress: () {
+            //       controller.signInWithGoogle();
+            //     },
+            //     isLoading: false,
+            //     height: 54,
+            //     width: width),
             const SizedBox(
               height: 15,
             ),

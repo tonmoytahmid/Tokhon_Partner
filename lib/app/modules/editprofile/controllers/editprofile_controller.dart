@@ -57,6 +57,7 @@ class EditprofileController extends GetxController {
                   "Content-Type": "application/json"
                 },
                 body: jsonEncode({
+                  "user_type": "driver",
                   "gender": selectedGender,
                   "name": nameController.text,
                   "email": emailController.text,
