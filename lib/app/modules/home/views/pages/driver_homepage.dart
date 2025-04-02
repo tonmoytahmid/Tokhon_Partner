@@ -285,6 +285,7 @@ class RideRequest extends StatelessWidget {
                   SecondaryBtn(
                       isActive: true,
                       onPress: () {
+                        print(controller.rideRequests[0].extraDetails);
                         controller.onSkip();
                         // debugPrint("Skip");
                         // controller.isBottomLoading.value = true;

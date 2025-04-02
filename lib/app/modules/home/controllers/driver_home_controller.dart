@@ -82,7 +82,7 @@ class DriverHomeController extends GetxController
         box.get(HiveConst.isOnline) != null) {
       locationUpdate();
     }
-    locationUpdate();
+    // locationUpdate();
   }
 
   void locationUpdate() async {
@@ -199,9 +199,8 @@ class DriverHomeController extends GetxController
             const SizedBox(height: 16),
             // Service Selection
             Obx(() {
-              // Check if a vehicle has been selected
               if (selectedVehicle.value == null) {
-                return Container(); // Return an empty container if no vehicle is selected
+                return Container();
               }
 
               // Determine which list of services to display (filtered or all)
@@ -291,6 +290,8 @@ class DriverHomeController extends GetxController
       ));
     } else {
       isOnline.value = !isOnline.value;
+      selectedVehicle.value = null;
+      selectedService.value = null;
       box.put(HiveConst.isOnline, null);
       box.put(HiveConst.selectedService, null);
       box.put(HiveConst.selectedVehicle, null);

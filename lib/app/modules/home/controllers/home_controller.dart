@@ -7,7 +7,7 @@ class HomeController extends GetxController {
   static const appcastURL =
       'https://raw.githubusercontent.com/shamim748/tokhon_partner_version_control/refs/heads/main/update.xml';
   final upgrader = Upgrader(
-    debugDisplayAlways: true,
+    //debugDisplayAlways: true,
     storeController: UpgraderStoreController(
       onAndroid: () => UpgraderAppcastStore(appcastURL: appcastURL),
     ),

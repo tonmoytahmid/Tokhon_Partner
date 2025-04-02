@@ -115,31 +115,72 @@ class ServiceVehicle {
     required this.outsideCity,
     this.labourAvailable,
   });
-
   factory ServiceVehicle.fromJson(Map<String, dynamic> json) {
+    Map<String, dynamic>? parsedExtraOptions;
+
+    if (json['extraOptions'] != null) {
+      if (json['extraOptions'] is String) {
+        try {
+          var decoded = jsonDecode(json['extraOptions']);
+
+          if (decoded is Map<String, dynamic>) {
+            parsedExtraOptions = decoded;
+          } else if (decoded is List) {
+            parsedExtraOptions = {
+              for (int i = 0; i < decoded.length; i++) '$i': decoded[i]
+            };
+          }
+        } catch (e) {
+          print("Error decoding extraOptions: $e");
+        }
+      } else if (json['extraOptions'] is Map) {
+        parsedExtraOptions = Map<String, dynamic>.from(json['extraOptions']);
+      }
+    }
+
     return ServiceVehicle(
       id: json['id'].toString(),
       serviceId: json['serviceId'].toString(),
       vehicleTypeId: json['vehicleTypeId'].toString(),
-      name: json['name'],
-      vehicleTypeName: json['vehicleTypeName'],
-      description: json['description'],
-      image: json['image'],
-      extraOptions: json['extraOptions'] != null
-          ? (json['extraOptions'] is String
-              ? jsonDecode(json['extraOptions'])
-              : Map<String, dynamic>.from(json['extraOptions']))
-          : null,
+      name: json['name'] ?? "",
+      vehicleTypeName: json['vehicleTypeName'] ?? "",
+      description: json['description'] ?? "",
+      image: json['image'] ?? "",
+      extraOptions: parsedExtraOptions,
       perKm: (json['perKm'] as num).toDouble(),
-      commission: json['commission'],
-      referralCommission: json['referral_commission'],
-      serviceCharge: json['service_charge'],
+      commission: json['commission'] ?? 0,
+      referralCommission: json['referral_commission'] ?? 0,
+      serviceCharge: json['service_charge'] ?? 0,
       enabled: json['enabled'],
       capacity: json['capacity'],
       outsideCity: json['outsideCity'],
       labourAvailable: json['labourAvailable'],
     );
   }
+  // factory ServiceVehicle.fromJson(Map<String, dynamic> json) {
+  //   return ServiceVehicle(
+  //     id: json['id'].toString(),
+  //     serviceId: json['serviceId'].toString(),
+  //     vehicleTypeId: json['vehicleTypeId'].toString(),
+  //     name: json['name'],
+  //     vehicleTypeName: json['vehicleTypeName'],
+  //     description: json['description'],
+  //     image: json['image'],
+  //     extraOptions: json['extraOptions'] != null
+  //         ? (json['extraOptions'] is String
+  //             ? jsonDecode(json['extraOptions'])
+  //             : Map<String, dynamic>.from(json['extraOptions']))
+  //         : null,
+  //     perKm: (json['perKm'] as num).toDouble(),
+  //     commission: json['commission'],
+  //     referralCommission: json['referral_commission'],
+  //     serviceCharge: json['service_charge'],
+  //     enabled: json['enabled'],
+  //     capacity: json['capacity'],
+  //     outsideCity: json['outsideCity'],
+  //     labourAvailable: json['labourAvailable'],
+  //   );
+  // }
 
   Map<String, dynamic> toJson() {
     return {

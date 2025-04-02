@@ -1,11 +1,14 @@
 import 'package:country_code_picker/country_code_picker.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 import 'package:ridedriver/app/Theme/colors.dart';
+import 'package:ridedriver/app/routes/app_pages.dart';
 import 'package:ridedriver/app/widgets/custom_text_field.dart';
 import 'package:ridedriver/app/widgets/primary_btn.dart';
 import 'package:ridedriver/app/widgets/secondary.dart';
+import 'package:ridedriver/const/const.dart';
 
 import '../controllers/signup_controller.dart';
 
@@ -100,14 +103,29 @@ class SignupView extends GetView<SignupController> {
                   style: Theme.of(context).textTheme.bodySmall!.copyWith(
                         color: greyColor,
                       ),
-                  children: const [
+                  children: [
                     TextSpan(
                         text: " Terms of Service",
-                        style: TextStyle(color: primaryColor)),
-                    TextSpan(text: " and", style: TextStyle(color: greyColor)),
+                        style: TextStyle(color: primaryColor),
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () {
+                            Get.toNamed(Routes.HTMLCONTENT, arguments: {
+                              'title': 'Terms & Conditions',
+                              'content': AppConst.termsOfService
+                            });
+                          }),
+                    const TextSpan(
+                        text: " and", style: TextStyle(color: greyColor)),
                     TextSpan(
                         text: " Privacy Policy",
-                        style: TextStyle(color: primaryColor)),
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () {
+                            Get.toNamed(Routes.HTMLCONTENT, arguments: {
+                              'title': 'Privacy Policy',
+                              'content': AppConst.privacyPolicy
+                            });
+                          },
+                        style: const TextStyle(color: primaryColor)),
                   ]),
             )
           ],
