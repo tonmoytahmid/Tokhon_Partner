@@ -28,7 +28,7 @@ class ManualPaymentView extends GetView<ManualPaymentController> {
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: Text(
-                  "Please make the payment of $amount\$ the following account below to top up your wallet",
+                  "Please make the payment of ৳$amount the following account below to top up your wallet",
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
@@ -39,33 +39,43 @@ class ManualPaymentView extends GetView<ManualPaymentController> {
               const Padding(
                 padding: EdgeInsets.all(8.0),
                 child: Text(
-                  'Bank Account: 1234567890',
+                  'Bkash/Nagad: 01710453236',
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
               ),
-              const Padding(
-                padding: EdgeInsets.all(8.0),
-                child: Text(
-                  'Zazz Cash Number: 1234567890',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
-              const Padding(
-                padding: EdgeInsets.all(8.0),
-                child: Text(
-                  'Easy Paisa: 1234567890',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
+              // const Padding(
+              //   padding: EdgeInsets.all(8.0),
+              //   child: Text(
+              //     'Bank Account: 1234567890',
+              //     style: TextStyle(
+              //       fontSize: 16,
+              //       fontWeight: FontWeight.w500,
+              //     ),
+              //   ),
+              // ),
+              // const Padding(
+              //   padding: EdgeInsets.all(8.0),
+              //   child: Text(
+              //     'Zazz Cash Number: 1234567890',
+              //     style: TextStyle(
+              //       fontSize: 16,
+              //       fontWeight: FontWeight.w500,
+              //     ),
+              //   ),
+              // ),
+              // const Padding(
+              //   padding: EdgeInsets.all(8.0),
+              //   child: Text(
+              //     'Easy Paisa: 1234567890',
+              //     style: TextStyle(
+              //       fontSize: 16,
+              //       fontWeight: FontWeight.w500,
+              //     ),
+              //   ),
+              // ),
               const SizedBox(
                 height: 20,
               ),
@@ -91,8 +101,7 @@ class ManualPaymentView extends GetView<ManualPaymentController> {
                     ),
                   ),
                   hintText: "Select the payment method",
-                  items: <String>['Bank Account', 'Zazz Cash', 'Easy Paisa']
-                      .map((String value) {
+                  items: <String>["Bkash", "Nagad"].map((String value) {
                     return value;
                   }).toList(),
                   onChanged: (String? value) {

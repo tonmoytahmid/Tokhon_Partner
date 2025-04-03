@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:developer';
 
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 import 'package:ridedriver/app/model/user_model.dart';
@@ -103,6 +102,7 @@ class GlobalController extends GetxController {
         List<Service> servicesList =
             jsonData.map((service) => Service.fromJson(service)).toList();
         services.value = servicesList;
+        print("======>${servicesList[0].vehicles![0].vehicleTypeId}");
       } else {
         print("Failed to fetch services. Status code: ${response.statusCode}");
       }

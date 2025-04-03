@@ -9,7 +9,6 @@ import 'package:ridedriver/app/model/drivervehicles.dart';
 import 'package:ridedriver/app/model/normal_ride_request_model.dart';
 import 'package:ridedriver/app/model/services_model.dart';
 import 'package:ridedriver/app/modules/myvehicle/controllers/myvehicle_controller.dart';
-import 'package:ridedriver/app/widgets/map.dart/poly_line_controller.dart';
 import 'package:ridedriver/app/widgets/offer_price/offer_price_controller.dart';
 import 'package:http/http.dart' as http;
 import 'package:ridedriver/app/widgets/primary_btn.dart';
@@ -61,6 +60,12 @@ class DriverHomeController extends GetxController
     loadData();
     getServices();
     myvehicleController.fetchVehicles();
+  }
+
+  void clearRideRequests() {
+    rideRequests.clear();
+    isBottomLoading.value = true;
+    loadingStatus.value = "Finding Ride Request..";
   }
 
   void loadData() {
@@ -175,13 +180,14 @@ class DriverHomeController extends GetxController
                     }).toList(),
                     onChanged: (newVehicle) {
                       selectedVehicle.value = newVehicle;
-                      log("Selected vehicle: ${newVehicle?.vehicleTypeName}");
+                      log("Selected vehicle: ${newVehicle?.vehicleTypeName}  ${newVehicle?.vehicleTypeId}");
                       // Filter services based on selected vehicle
                       var eligibleServices = services.where((service) {
                         return service.vehicles?.any((v) =>
                                 v.vehicleTypeId == newVehicle?.vehicleTypeId) ??
                             false;
                       }).toList();
+                      print(eligibleServices[0]);
                       log("Eligible services: ${eligibleServices.length}");
 
                       if (eligibleServices.length == 1) {
@@ -271,6 +277,7 @@ class DriverHomeController extends GetxController
                     box.put(HiveConst.selectedVehicle,
                         selectedVehicle.value!.toJson());
                     box.put(HiveConst.isOnline, true);
+
                     if (selectedService.value!.type == "share-ride") {
                       Get.toNamed(Routes.SEARCH, arguments: {
                         "service": selectedService.value,
@@ -289,7 +296,8 @@ class DriverHomeController extends GetxController
         ),
       ));
     } else {
-      isOnline.value = !isOnline.value;
+      isOnline.value = false;
+      clearRideRequests();
       selectedVehicle.value = null;
       selectedService.value = null;
       box.put(HiveConst.isOnline, null);
@@ -525,23 +533,17 @@ class DriverHomeController extends GetxController
       if (response.statusCode == 200) {
         try {
           var decodedData = jsonDecode(response.body);
-          print("decodedData $decodedData");
+
           // Ensure response is a list
           if (decodedData is! List) {
             throw Exception(
                 "Unexpected response format: Expected List but got ${decodedData.runtimeType}");
           }
-          var firstRide = NormalRideRequest.fromJson(decodedData[0]);
-          print("Parsed Pickup Point: ${firstRide.pickupPoint}");
-          print("Parsed Destination: ${firstRide.destination}");
 
           List<NormalRideRequest> rideList = decodedData.map((ride) {
-            print("ride details $ride");
             return NormalRideRequest.fromJson(ride as Map<String, dynamic>);
           }).toList();
-          print("ridelist details ${rideList[2].pickupPoint["latitude"]}");
 
-          // Clear previous data and add new rides
           rideRequests.clear();
           rideRequests.addAll(rideList);
 
@@ -563,7 +565,7 @@ class DriverHomeController extends GetxController
             "Error", "Failed to fetch rides. Status: ${response.statusCode}");
       }
     } catch (e) {
-      log("Network Error: $e");
+      log("Error: $e");
       Get.snackbar("Failed to retrieve request", "Error: $e. Try again.");
     }
   }

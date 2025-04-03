@@ -30,7 +30,7 @@ class MyvehicleController extends GetxController {
         vehicles.value = (jsonResponse as List)
             .map((vehicleJson) => DriverVehicle.fromJson(vehicleJson))
             .toList();
-        print("vehicles: ${vehicles.length}");
+        print("vehicles: ${vehicles.last.vehicleTypeId}");
         isLoading(false);
         globalController.storeVehicles(vehicles);
       } else {

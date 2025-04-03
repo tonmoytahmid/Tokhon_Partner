@@ -13,13 +13,15 @@ class HtmlcontentView extends GetView<HtmlcontentController> {
     var title = Get.arguments['title'];
     var content = Get.arguments['content'];
     return Scaffold(
-        body: Column(
-      children: [
-        BackAppBar(
-          title: title,
-        ),
-        HtmlWidget(content)
-      ],
-    ).paddingSymmetric(horizontal: 16.0));
+        body: SingleChildScrollView(
+      child: Column(
+        children: [
+          BackAppBar(
+            title: title,
+          ),
+          HtmlWidget(content)
+        ],
+      ).paddingSymmetric(horizontal: 16.0),
+    ));
   }
 }

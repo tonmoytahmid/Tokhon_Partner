@@ -1,8 +1,8 @@
 class ApiConst {
-  static const String baseUrl = "http://185.227.134.170:3000";
-  // static const String baseUrl = "https://3kpl0rb1-3000.asse.devtunnels.ms";
+  //static const String baseUrl = "http://185.227.134.170:3000";
+  static const String baseUrl = "https://bzwj7w90-3000.inc1.devtunnels.ms";
   static const String graphqlUrl = "/graphql";
- // static const String baseUrl = "https://hoishailhadaapi.tokhon.com";
+  // static const String baseUrl = "https://hoishailhadaapi.tokhon.com";
   //"https://8m68ltm1-3000.asse.devtunnels.ms";
   //"http://ridesharing-backend.vercel.app";
   //   "http://10.0.2.2:3000";
