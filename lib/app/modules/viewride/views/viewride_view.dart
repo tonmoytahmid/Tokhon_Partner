@@ -3,10 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ridedriver/app/modules/viewride/views/widgets/ride_info_bottom.dart';
 import 'package:ridedriver/app/packages/draggable_sheet/dragable_sheet.dart';
-import 'package:ridedriver/app/widgets/map.dart/poly_line_controller.dart';
 import 'package:skeletonizer/skeletonizer.dart';
-
-import '../../../widgets/map.dart/polymap.dart';
 import '../controllers/viewride_controller.dart';
 
 class ViewrideView extends GetView<ViewrideController> {

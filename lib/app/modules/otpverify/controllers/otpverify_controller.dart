@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 //import 'package:otp_pin_field/otp_pin_field.dart';
@@ -44,7 +43,7 @@ class OtpverifyController extends GetxController {
   void verifyOTP(String otp, String number) async {
     isLoading.value = true;
     String? fcmToken = await FirebaseMessaging.instance.getToken();
-    print("FCM Token: $fcmToken");
+
     //  try {
     var response = await http.post(
         Uri.parse(ApiConst.baseUrl + ApiConst.verifyOTP),

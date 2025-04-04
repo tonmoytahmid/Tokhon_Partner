@@ -1,23 +1,7 @@
-import 'dart:math';
-
-import 'package:animated_marker/animated_marker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ridedriver/app/widgets/map.dart/poly_line_controller.dart';
-
-import 'map_controller.dart';
-import 'dart:typed_data';
-
-import 'package:animated_marker/animated_marker.dart';
-import 'package:dio/dio.dart' as dio;
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-
-import 'package:flutter_polyline_points/flutter_polyline_points.dart';
-import 'package:get/get.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
-
-import 'map_controller.dart';
 
 // cla
 // class PolyMap extends StatelessWidget {

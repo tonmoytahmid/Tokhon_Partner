@@ -3,10 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ridedriver/app/Theme/colors.dart';
 import 'package:ridedriver/app/global_controller.dart';
-import 'package:ridedriver/app/modules/editprofile/controllers/editprofile_controller.dart';
 import 'package:ridedriver/app/widgets/alert_dialog.dart';
 import 'package:ridedriver/const/const.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../routes/app_pages.dart';
 import '../controllers/myaccount_controller.dart';
@@ -61,7 +59,7 @@ class MyaccountView extends GetView<MyaccountController> {
           }),
           _buildListTile(Icons.delete_forever, 'Delete Account', () async {
             // Handle delete account
-            print("Delete Account");
+
             showDialog(
                 context: context,
                 builder: (context) {

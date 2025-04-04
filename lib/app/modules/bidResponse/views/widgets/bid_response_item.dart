@@ -24,6 +24,7 @@ class BidRequestItem extends StatelessWidget {
     final BidResponseController controller = Get.find<BidResponseController>();
     //add a accept button
     return Obx(() => ListTile(
+          // ignore: deprecated_member_use
           selectedTileColor: primaryColor.withOpacity(0.1),
 
           selected: controller.selectedIndex.value == index ? true : false,

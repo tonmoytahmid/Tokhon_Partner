@@ -74,7 +74,6 @@ class MyrideView extends GetView<MyrideController> {
                               : controller.historyRides[index];
 
                           if (ride is NormalRideRequest) {
-                            print("normal ride");
                             // normal ride for driver
                             return MyRideTile(
                               onTap: () {
@@ -99,7 +98,6 @@ class MyrideView extends GetView<MyrideController> {
                                   "unknown".capitalizeFirst!,
                             );
                           } else if (ride is RideSharingModel) {
-                            print("ridesharing ride");
                             // my ride sharing thread for driver
                             debugPrint(ride.status);
                             return MyRideTile(

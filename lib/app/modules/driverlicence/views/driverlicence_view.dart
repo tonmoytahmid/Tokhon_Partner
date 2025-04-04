@@ -2,7 +2,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ridedriver/app/widgets/primary_btn.dart';
-import '../../../widgets/back_app_bar.dart';
 import '../../../widgets/image_upload_widget.dart';
 import '../../addvehicle/controllers/addvehicle_controller.dart';
 

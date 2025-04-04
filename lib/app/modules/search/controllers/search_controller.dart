@@ -24,7 +24,6 @@ class SearchRideController extends GetxController
   TextEditingController recieverNameController = TextEditingController();
   TextEditingController recieverPhoneController = TextEditingController();
   TextEditingController recieverAddressController = TextEditingController();
-  //TODO: uncomment this line for fare calculation
   Service? service = Get.arguments['service'];
   ServiceVehicle? vehicle = Get.arguments['vehicle'];
   // Service? service;
@@ -69,14 +68,7 @@ class SearchRideController extends GetxController
   }) async {
     pickupPoint = pickup ?? pickupPoint;
     destination = dest ?? destination;
-    if (pickupPoint.isNotEmpty && destination.isNotEmpty) {
-      //TODO: uncomment this line for fare calculation
-      // await getDistanceAndPolyline(); // Call API to fetch distance & polyline
-      // if (distance != null && vehicle!.perKm != 0) {
-      //   approximateFare = (distance! * vehicle!.perKm).toInt().obs;
-      //   fareController.text = approximateFare.toString();
-      // }
-    }
+    if (pickupPoint.isNotEmpty && destination.isNotEmpty) {}
   }
 
   // Function to get distance and polyline

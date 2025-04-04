@@ -64,7 +64,6 @@ class MainApp extends StatelessWidget {
 
 Future<void> backgroundMessageHandler(RemoteMessage message) async {
   // This is a background message handler.
-  print('Handling a background message: ${message.messageId}');
 }
 
 void setupFirebaseMessaging() {
@@ -79,14 +78,12 @@ void setupFirebaseMessaging() {
 
   // Handle foreground messages
   FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-    print('Message received: ${message.notification?.title}');
     // Show notification
     notificationservices.showNotification(message);
   });
 
   // Handle notification taps
   FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-    print('Notification clicked: ${message.notification?.title}');
     //  Navigate to a specific screen or handle the click
   });
 }

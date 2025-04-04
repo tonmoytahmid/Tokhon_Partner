@@ -128,9 +128,7 @@ class RideInfoBottom extends StatelessWidget {
                         subtitle: Text(
                             "Address:${controller.rideDetails.extraDetails!["recieverAddress"]}"),
                         trailing: SmallButton(
-                          onTap: () {
-                            //  TODO:: call reciever
-                          },
+                          onTap: () {},
                           icon: Icons.call,
                         ),
                       ),

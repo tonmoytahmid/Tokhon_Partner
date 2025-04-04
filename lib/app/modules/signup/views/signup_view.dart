@@ -7,7 +7,6 @@ import 'package:ridedriver/app/Theme/colors.dart';
 import 'package:ridedriver/app/routes/app_pages.dart';
 import 'package:ridedriver/app/widgets/custom_text_field.dart';
 import 'package:ridedriver/app/widgets/primary_btn.dart';
-import 'package:ridedriver/app/widgets/secondary.dart';
 import 'package:ridedriver/const/const.dart';
 
 import '../controllers/signup_controller.dart';

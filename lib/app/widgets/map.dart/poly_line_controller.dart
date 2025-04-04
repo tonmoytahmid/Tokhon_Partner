@@ -53,8 +53,6 @@ class PolylineController extends GetxController {
 
     try {
       dio.Response response = await dio.Dio().get(url);
-      print(response.statusCode.toString());
-      print(response.data);
 
       if (response.statusCode == 200) {
         List<LatLng> polylinePoints =
@@ -69,7 +67,11 @@ class PolylineController extends GetxController {
         }
       }
     } catch (e) {
-      print("Error fetching route: $e");
+      Get.showSnackbar(GetSnackBar(
+        title: "Error",
+        message: e.toString(),
+        duration: const Duration(seconds: 2),
+      ));
     }
   }
 

@@ -79,6 +79,8 @@
 
 import 'dart:convert';
 
+import 'package:get/get.dart';
+
 class ServiceVehicle {
   final String id;
   final String serviceId;
@@ -131,7 +133,11 @@ class ServiceVehicle {
             };
           }
         } catch (e) {
-          print("Error decoding extraOptions: $e");
+          Get.showSnackbar(GetSnackBar(
+            title: "Error",
+            message: e.toString(),
+            duration: const Duration(seconds: 2),
+          ));
         }
       } else if (json['extraOptions'] is Map) {
         parsedExtraOptions = Map<String, dynamic>.from(json['extraOptions']);

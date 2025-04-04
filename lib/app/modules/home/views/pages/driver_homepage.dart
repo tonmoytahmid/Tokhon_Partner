@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:ridedriver/app/Theme/colors.dart';
-import 'package:ridedriver/app/model/normal_ride_request_model.dart';
 import 'package:ridedriver/app/modules/home/controllers/driver_home_controller.dart';
 import 'package:ridedriver/app/widgets/map.dart/poly_line_controller.dart';
 import 'package:ridedriver/app/widgets/offer_price/offer_price.dart';
@@ -285,7 +284,6 @@ class RideRequest extends StatelessWidget {
                   SecondaryBtn(
                       isActive: true,
                       onPress: () {
-                        print(controller.rideRequests[0].extraDetails);
                         controller.onSkip();
                         // debugPrint("Skip");
                         // controller.isBottomLoading.value = true;

@@ -1,7 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -37,9 +35,6 @@ class ViewrideController extends GetxController {
 
   void locationUpdate() async {
     debugPrint("Getting location");
-    //TODO : enable background location: facing error permission denied for all the time in background
-    // _locationController.enableBackgroundMode();
-
     _locationController.getLocationStream().listen((location) async {
       if (locationUpdateTimer == null || !locationUpdateTimer!.isActive) {
         // Start a new periodic timer
@@ -142,7 +137,6 @@ class ViewrideController extends GetxController {
               'Authorization':
                   "Bearer ${Get.find<GlobalController>().jwtToken}",
             },
-            //TODO: change User id & name from global
             body: jsonEncode({
               "message": message.text,
               "name": globalController.user.name,
@@ -240,8 +234,6 @@ class ViewrideController extends GetxController {
     debugPrint("updatedStatus $updatedStatus");
     // If the new status is ride_completed, show the OTP dialog
     if (updatedStatus == "ride_completed") {
-      //TODO: added otp
-
       otp = await Get.defaultDialog<String>(
         title: "Enter OTP",
         content: Column(
@@ -253,7 +245,6 @@ class ViewrideController extends GetxController {
                 Get.back(result: value);
               },
             )
-           
           ],
         ),
       );

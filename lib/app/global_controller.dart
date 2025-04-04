@@ -75,7 +75,6 @@ class GlobalController extends GetxController {
     //     await (Connectivity().checkConnectivity());
     // return connectivityResult.contains(ConnectivityResult.mobile) ||
     //     connectivityResult.contains(ConnectivityResult.wifi);
-    //TODO:: work on it
 
     return true;
   }
@@ -88,7 +87,11 @@ class GlobalController extends GetxController {
         getGlobalSettings(),
       ]);
     } catch (e) {
-      print("Error fetching data: $e");
+      Get.showSnackbar(GetSnackBar(
+        title: "Error",
+        message: e.toString(),
+        duration: const Duration(seconds: 2),
+      ));
     }
   }
 
@@ -102,12 +105,13 @@ class GlobalController extends GetxController {
         List<Service> servicesList =
             jsonData.map((service) => Service.fromJson(service)).toList();
         services.value = servicesList;
-        print("======>${servicesList[0].vehicles![0].vehicleTypeId}");
-      } else {
-        print("Failed to fetch services. Status code: ${response.statusCode}");
-      }
+      } else {}
     } catch (e) {
-      print("Error fetching services: $e");
+      Get.showSnackbar(GetSnackBar(
+        title: "Error",
+        message: e.toString(),
+        duration: const Duration(seconds: 2),
+      ));
     }
   }
 
@@ -119,11 +123,13 @@ class GlobalController extends GetxController {
       if (response.statusCode == 200) {
         Map<String, dynamic> jsonMap = jsonDecode(response.body)["settings"];
         settings = GlobalSettings.fromJson(jsonMap);
-      } else {
-        print("Failed to fetch settings. Status code: ${response.statusCode}");
-      }
+      } else {}
     } catch (e) {
-      print("Error fetching global settings: $e");
+      Get.showSnackbar(GetSnackBar(
+        title: "Error",
+        message: e.toString(),
+        duration: const Duration(seconds: 2),
+      ));
     }
   }
 
@@ -158,9 +164,6 @@ class GlobalController extends GetxController {
     String? userData = prefs.getString('user');
     if (userData != null) {
       user = UserModel.fromJson(jsonDecode(userData));
-      print("======>");
-      print(user.gender);
-      print(user.phoneNumber);
     }
 
     // Load vehicles
@@ -179,7 +182,7 @@ class GlobalController extends GetxController {
   Future<void> setUser(UserModel user) async {
     this.user = user;
     await prefs.setString('user', jsonEncode(user.toJson()));
-    print("======>${user.gender}");
+
     update();
   }
 
@@ -230,7 +233,6 @@ class GlobalController extends GetxController {
 
   Future<void> deleteAccount() async {
     try {
-      print(user.userId);
       final response = await http.delete(
         Uri.parse('${ApiConst.baseUrl}/api/user/users/${user.userId}'),
         headers: {
@@ -238,7 +240,7 @@ class GlobalController extends GetxController {
           'Authorization': 'Bearer $jwtToken',
         },
       );
-      print("======> ${response.statusCode}");
+
       if (response.statusCode == 200) {
         prefs.clear();
         Get.offAllNamed(Routes.SIGNUP);

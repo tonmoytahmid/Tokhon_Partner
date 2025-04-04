@@ -1,14 +1,9 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:omni_datetime_picker/omni_datetime_picker.dart';
 import 'package:ridedriver/app/Theme/colors.dart';
 import 'package:ridedriver/app/model/services_model.dart';
 import 'package:ridedriver/app/widgets/back_app_bar.dart';
-import 'package:ridedriver/const/const.dart';
 import 'package:ridedriver/app/widgets/custom_text_field.dart';
 import 'package:ridedriver/app/widgets/primary_btn.dart';
 import '../../../model/service_vehicle_model.dart';
@@ -152,6 +147,7 @@ class SearchView extends GetView<SearchRideController> {
                 height: 16,
               ),
               Visibility(
+                // ignore: unnecessary_null_comparison
                 visible: vehicle != null ? vehicle.outsideCity : false,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -227,6 +223,7 @@ class SearchView extends GetView<SearchRideController> {
                 ),
               ),
               Visibility(
+                // ignore: unnecessary_null_comparison
                 visible: vehicle != null ? vehicle.labourAvailable! : false,
                 child: Row(
                     crossAxisAlignment: CrossAxisAlignment.center,

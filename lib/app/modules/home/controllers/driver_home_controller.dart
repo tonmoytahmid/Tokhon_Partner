@@ -187,7 +187,7 @@ class DriverHomeController extends GetxController
                                 v.vehicleTypeId == newVehicle?.vehicleTypeId) ??
                             false;
                       }).toList();
-                      print(eligibleServices[0]);
+
                       log("Eligible services: ${eligibleServices.length}");
 
                       if (eligibleServices.length == 1) {
@@ -320,9 +320,9 @@ class DriverHomeController extends GetxController
     try {
       final GlobalController globalController = Get.find<GlobalController>();
       // adminComission from service Vehicle
-      double adminCommissionNeed =
-          (globalController.settings.commission! / 100) *
-              double.parse(priceController.text);
+      // double adminCommissionNeed =
+      //     (globalController.settings.commission! / 100) *
+      //         double.parse(priceController.text);
 
       // Ensure driver has enough balance for admin commission
       // if (!globalController.hasSufficientFunds(adminCommissionNeed.toInt())) {
@@ -382,8 +382,7 @@ class DriverHomeController extends GetxController
         "adminCommissionRate": globalController.settings.commission,
         "serviceCharge": globalController.settings.serviceCharge,
       };
-      print("bidData11111");
-      print(bidData);
+
       // Pretty-print JSON
       debugPrint("Bid Data: ${JsonEncoder.withIndent('  ').convert(bidData)}");
 
@@ -439,7 +438,7 @@ class DriverHomeController extends GetxController
           } else if (data["status"] == "canceled" &&
               data["riderId"] == globalController.user.userId) {
             //bid canceled
-            //TODO: exit from ride status
+
             loadingStatus("Bid canceled..Finding ride..");
             Future.delayed(const Duration(seconds: 3), () {
               onSkip();

@@ -112,11 +112,10 @@ class AddvehicleController extends GetxController {
           ),
           status: "pending",
         );
-        debugPrint("2222");
+
         // Convert to JSON
         String vehicleJson = json.encode(vehicle.toJson());
-        print(vehicleJson);
-        debugPrint("3333");
+
         // debugPrint("vehicleJson is $vehicleJson");
         // Make the API request
         final response = await http.post(

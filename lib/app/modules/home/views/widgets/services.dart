@@ -119,7 +119,6 @@ class Services extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             SizedBox(
-              //TODO:: change to network image
               height: 50,
               width: 50,
               child:

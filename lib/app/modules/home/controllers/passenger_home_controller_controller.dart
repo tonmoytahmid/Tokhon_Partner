@@ -7,7 +7,6 @@ import 'package:get/get.dart';
 import 'package:ridedriver/app/model/services_model.dart';
 import '../../../../const/api_const.dart';
 import '../../../../const/const.dart';
-import '../../../../const/services.dart';
 import '../../../global_controller.dart';
 import '../../../model/normal_ride_request_model.dart';
 import '../../../model/service_vehicle_model.dart';

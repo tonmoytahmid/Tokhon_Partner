@@ -1,9 +1,5 @@
-import 'package:cool_stepper_reloaded/cool_stepper_reloaded.dart';
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
-import 'package:ridedriver/app/Theme/colors.dart';
-
 import '../../driverlicence/views/driverlicence_view.dart';
 import '../../vehicleinfo/views/vehicleinfo_view.dart';
 import '../controllers/addvehicle_controller.dart';

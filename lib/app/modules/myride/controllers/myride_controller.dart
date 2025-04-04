@@ -74,7 +74,6 @@ class MyrideController extends GetxController {
         EasyLoading.showError('Failed to fetch ride requests');
       }
     } catch (e) {
-      print(e.toString());
       EasyLoading.showError('Failed to fetch ride requests');
     } finally {
       isLoading.value = false;
