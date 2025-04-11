@@ -107,6 +107,7 @@ class GlobalController extends GetxController {
         services.value = servicesList;
       } else {}
     } catch (e) {
+      print(e.toString());
       Get.showSnackbar(GetSnackBar(
         title: "Error",
         message: e.toString(),
@@ -240,7 +241,7 @@ class GlobalController extends GetxController {
           'Authorization': 'Bearer $jwtToken',
         },
       );
-
+      print(response.statusCode);
       if (response.statusCode == 200) {
         prefs.clear();
         Get.offAllNamed(Routes.SIGNUP);

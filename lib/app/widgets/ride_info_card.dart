@@ -69,9 +69,7 @@ class RideInfoCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       const Icon(Icons.date_range_rounded,
-                          size: 15,
-                          color:
-                              primaryColor), // replace primaryColor with Colors.blue or your desired color
+                          size: 15, color: primaryColor),
                       const SizedBox(width: 4),
                       Text(
                           departureTime != null
@@ -116,8 +114,7 @@ class RideInfoCard extends StatelessWidget {
                           const SizedBox(width: 5),
                           const Icon(
                             Icons.verified,
-                            color:
-                                primaryColor, // replace blueColor with Colors.blue or your desired color
+                            color: primaryColor,
                             size: 20,
                           ),
                         ],

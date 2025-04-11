@@ -64,7 +64,7 @@ class MyrideController extends GetxController {
         List jsonList = jsonResponse['data']['getCombinedRides'];
 
         test = jsonList.map((json) => Ride.fromJson(json)).toList();
-
+        test.sort((a, b) => b.time!.compareTo(a.time!));
         if (filter == 'running') {
           ongoingRides.assignAll(test);
         } else if (filter == 'history') {
