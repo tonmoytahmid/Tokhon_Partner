@@ -23,9 +23,9 @@ class MyrideView extends GetView<MyrideController> {
           EasyAnimatedTab(
             minWidthOfItem: 40,
             deActiveItemColor: whiteColor,
-            buttonTitles: const [
-              "Running",
-              "History",
+            buttonTitles: [
+              "Running".tr,
+              "History".tr,
             ],
             activeItemColor: primaryColor,
             activeTextStyle: Theme.of(context)

@@ -34,7 +34,7 @@ class RideInfoBottom extends StatelessWidget {
               Obx(() => Text(
                   controller.isLoading.value
                       ? "Anything known"
-                      : controller.rideStatusMessage(),
+                      : controller.rideStatusMessage().tr,
                   style: Theme.of(context).textTheme.titleMedium)),
               // const Spacer(),
               // const Text(
@@ -185,7 +185,7 @@ class RideInfoBottom extends StatelessWidget {
                 child: PrimaryBtn(
                     text: controller.isLoading.value
                         ? "Loading.."
-                        : controller.buttonText(),
+                        : controller.buttonText().tr,
                     isActive: true,
                     onPress: () {
                       controller.statusChange();

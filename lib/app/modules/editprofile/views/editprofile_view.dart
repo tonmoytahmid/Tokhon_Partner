@@ -36,16 +36,34 @@ class EditprofileView extends GetView<EditprofileController> {
                 child: Container(
                   width: Get.width,
                   alignment: Alignment.center,
-                  child: Obx(() => CircleAvatar(
-                      backgroundColor: lightGreyColor,
-                      radius: 50,
-                      backgroundImage: controller.profilePic.isNotEmpty
-                          ? NetworkImage(controller.profilePic.value)
-                          : null,
-                      child: const Icon(
-                        Icons.add_a_photo,
-                        color: primaryColor,
-                      ))),
+                  child: Obx(() => Stack(
+                        children: [
+                          CircleAvatar(
+                              backgroundColor: lightGreyColor,
+                              radius: 58,
+                              backgroundImage: controller.profilePic.isNotEmpty
+                                  ? NetworkImage(controller.profilePic.value)
+                                  : null,
+                              child: const Icon(
+                                Icons.add_a_photo,
+                                color: primaryColor,
+                              )),
+                          Positioned(
+                              left: 0,
+                              right: 0,
+                              bottom: 10,
+                              child: Center(
+                                child: FittedBox(
+                                  child: Text(
+                                    "Pick Picture".tr,
+                                    style: const TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600),
+                                  ),
+                                ),
+                              ))
+                        ],
+                      )),
                 ),
               ),
               const SizedBox(
@@ -104,14 +122,14 @@ class EditprofileView extends GetView<EditprofileController> {
                               : null,
                           color: lightGreyColor,
                           borderRadius: BorderRadius.circular(10)),
-                      child: const Column(
+                      child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Icon(
                             Icons.add_a_photo,
                             color: primaryColor,
                           ),
-                          Text("Upload nid photo")
+                          Text("Upload nid photo".tr)
                         ],
                       ),
                     ),
@@ -124,7 +142,7 @@ class EditprofileView extends GetView<EditprofileController> {
 
               DropdownButtonFormField<String>(
                 value: controller.selectedGender,
-                hint: const Text('Select Gender'),
+                hint: Text('Select Gender'.tr),
                 decoration: InputDecoration(
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8.0),
@@ -137,7 +155,7 @@ class EditprofileView extends GetView<EditprofileController> {
                     .map<DropdownMenuItem<String>>((String value) {
                   return DropdownMenuItem<String>(
                     value: value,
-                    child: Text(value),
+                    child: Text(value.tr),
                   );
                 }).toList(),
               ),
@@ -174,14 +192,14 @@ class NidFrontBack extends StatelessWidget {
             height: 100,
             decoration: BoxDecoration(
                 color: lightGreyColor, borderRadius: BorderRadius.circular(10)),
-            child: const Column(
+            child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(
                   Icons.add_a_photo,
                   color: primaryColor,
                 ),
-                Text("NID Front Side")
+                Text("NID Front Side".tr)
               ],
             ),
           ),
@@ -194,14 +212,14 @@ class NidFrontBack extends StatelessWidget {
             height: 100,
             decoration: BoxDecoration(
                 color: lightGreyColor, borderRadius: BorderRadius.circular(10)),
-            child: const Column(
+            child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(
                   Icons.add_a_photo,
                   color: primaryColor,
                 ),
-                Text("NID Back Side")
+                Text("NID Back Side".tr)
               ],
             ),
           ),

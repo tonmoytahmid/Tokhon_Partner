@@ -9,6 +9,7 @@ import 'package:ridedriver/app/widgets/primary_btn.dart';
 import 'package:ridedriver/app/widgets/ride_info_card.dart';
 import 'package:ridedriver/app/widgets/secondary.dart';
 import 'package:ridedriver/const/const.dart';
+import 'package:ridedriver/utils.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../packages/draggable_sheet/dragable_sheet.dart';
@@ -74,7 +75,7 @@ class DriverHomePage extends StatelessWidget {
                               isLoading: false,
                               height: 44,
                               width: Get.width * 0.8,
-                              text: 'View on Map'),
+                              text: 'View on Map'.tr),
                     ],
                   )),
             ],
@@ -87,10 +88,10 @@ class DriverHomePage extends StatelessWidget {
                 const SizedBox(
                   height: 20,
                 ),
-                Text("You are offline",
+                Text("You are offline".tr,
                     style: Theme.of(context).textTheme.titleMedium),
-                const Text(
-                  "Please go online to start receiving requests",
+                Text(
+                  "Please go online to start receiving requests".tr,
                 ),
                 const SizedBox(
                   height: 20,
@@ -103,7 +104,7 @@ class DriverHomePage extends StatelessWidget {
                     isLoading: false,
                     height: 44,
                     width: Get.width * 0.5,
-                    text: 'Go Online'),
+                    text: 'Go Online'.tr),
               ],
             ),
           ));
@@ -157,6 +158,9 @@ class RideRequest extends StatelessWidget {
                       driverpic: AppConst.profilePic,
                       onTap: () {})
                   : RideInfoCard(
+                      seat: 0,
+                      departureTime: Utils().formatDateTime(
+                          controller.rideRequests[0].time ?? DateTime.now()),
                       departureLocation: departureLocation ??
                           controller.rideRequests[0].pickupPlace,
                       arrivalLocation: arrivalLocation ??
@@ -169,9 +173,17 @@ class RideRequest extends StatelessWidget {
                       driverRating: driverRating ??
                           controller.rideRequests[0].userRating ??
                           0,
-                      driverpic: driverpic ??
-                          controller.rideRequests[0].userPic ??
-                          AppConst.profilePic,
+                      // driverpic: controller.rideRequests[0].driverPic ??
+                      //     controller.rideRequests[0].userPic ??
+                      //     AppConst.profilePic,
+                      driverpic: controller
+                                  .rideRequests[0].driverPic?.isNotEmpty ==
+                              true
+                          ? controller.rideRequests[0].driverPic!
+                          : controller.rideRequests[0].userPic?.isNotEmpty ==
+                                  true
+                              ? controller.rideRequests[0].userPic!
+                              : AppConst.profilePic,
                       onTap: () {}),
               Obx(() {
                 if (controller.isBottomLoading.value) {
@@ -271,14 +283,17 @@ class RideRequest extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Obx(() => PrimaryBtn(
-                      isActive: true,
-                      onPress: () {
-                        controller.onBid();
-                      },
-                      isLoading: false,
-                      height: 44,
-                      width: Get.width * 0.5,
-                      text: 'BID for BDT ${controller.offerPrice}')),
+                        isActive: true,
+                        onPress: () {
+                          controller.onBid();
+                        },
+                        isLoading: false,
+                        height: 44,
+                        width: Get.width * 0.5,
+                        text: "bid_for_bdt".trParams(
+                            {"amount": controller.offerPrice.toString()}),
+                        //text: 'BID for BDT ${controller.offerPrice}'
+                      )),
 
                   //accept or skip
                   SecondaryBtn(
@@ -295,7 +310,7 @@ class RideRequest extends StatelessWidget {
                       isLoading: false,
                       height: 44,
                       width: Get.width * 0.38,
-                      text: 'Skip'),
+                      text: 'Skip'.tr),
                 ],
               ).paddingSymmetric(horizontal: 16, vertical: 5),
               const SizedBox(
@@ -508,7 +523,7 @@ class LoadingWidget extends StatelessWidget {
               const SizedBox(
                 height: 10,
               ),
-              Text(controller.loadingStatus.value,
+              Text(controller.loadingStatus.value.tr,
                   style: Theme.of(context).textTheme.titleMedium),
               const SizedBox(
                 width: 16,

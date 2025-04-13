@@ -71,21 +71,21 @@ class RideInfoCard extends StatelessWidget {
                       const Icon(Icons.date_range_rounded,
                           size: 15, color: primaryColor),
                       const SizedBox(width: 4),
-                      Text(
-                          departureTime != null
-                              ? formatDateTime(departureTime!)
-                              : '',
-                          softWrap: true,
-                          overflow: TextOverflow.ellipsis),
+                      Text(departureTime ?? "",
+                          softWrap: true, overflow: TextOverflow.ellipsis),
                       const Spacer(),
-                      const Icon(Icons.airline_seat_recline_normal_sharp,
-                          size: 15, color: primaryColor),
+                      seat == 0
+                          ? const SizedBox()
+                          : const Icon(Icons.airline_seat_recline_normal_sharp,
+                              size: 15, color: primaryColor),
                       const SizedBox(width: 4),
-                      Text(
-                        "$seat seats Available",
-                        softWrap: true,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                      seat == 0
+                          ? const SizedBox()
+                          : Text(
+                              "$seat seats Available",
+                              softWrap: true,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                     ],
                   ),
                 ),

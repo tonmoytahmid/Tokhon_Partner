@@ -41,7 +41,7 @@ class OnlineOfflinePage extends StatelessWidget {
                     ),
                     alignment: Alignment.center,
                     child: Text(
-                      controller.isOnline.value ? 'Online' : 'Offline',
+                      controller.isOnline.value ? 'Online'.tr : 'Offline'.tr,
                       style: const TextStyle(
                         color: whiteColor,
                         fontWeight: FontWeight.bold,
@@ -55,7 +55,7 @@ class OnlineOfflinePage extends StatelessWidget {
                     left: 30,
                     top: 15,
                     child: Text(
-                      'Online',
+                      'Online'.tr,
                       style: TextStyle(
                         color:
                             controller.isOnline.value ? whiteColor : greyColor,
@@ -70,7 +70,7 @@ class OnlineOfflinePage extends StatelessWidget {
                     right: 30,
                     top: 15,
                     child: Text(
-                      'Offline',
+                      'Offline'.tr,
                       style: TextStyle(
                         color:
                             !controller.isOnline.value ? whiteColor : greyColor,

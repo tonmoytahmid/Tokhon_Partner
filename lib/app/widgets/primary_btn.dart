@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../Theme/colors.dart';
 
@@ -34,12 +35,12 @@ class PrimaryBtn extends StatelessWidget {
           borderRadius: BorderRadius.circular(10),
         ),
         child: isLoading
-            ? const CircularProgressIndicator(
+            ? CircularProgressIndicator(
                 color: whiteColor,
                 value: 17,
               )
             : Text(
-                text ?? 'Continue',
+                text ?? 'Continue'.tr,
                 style: textStyle ??
                     Theme.of(context)
                         .textTheme

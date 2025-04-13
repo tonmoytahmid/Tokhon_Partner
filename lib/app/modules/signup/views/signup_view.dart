@@ -16,6 +16,8 @@ class SignupView extends GetView<SignupController> {
   @override
   Widget build(BuildContext context) {
     var width = MediaQuery.of(context).size.width;
+    final translated = 'terms_agreement'.tr;
+    final parts = translated.split(RegExp(r'@terms|@privacy'));
     return Scaffold(
         backgroundColor: whiteColor,
         body: Column(
@@ -23,11 +25,11 @@ class SignupView extends GetView<SignupController> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              "Login",
+              "Login".tr,
               style: Theme.of(context).textTheme.titleLarge,
             ),
             Text(
-              "We will text a message to verify your phone number",
+              "We will text a message to verify your phone number".tr,
               textAlign: TextAlign.center,
               style: Theme.of(context)
                   .textTheme
@@ -40,7 +42,7 @@ class SignupView extends GetView<SignupController> {
             CustomTextField(
               keyboardType: TextInputType.phone,
               textController: controller.phoneController,
-              text: "Phone Number",
+              text: "Phone Number".tr,
               icon: CountryCodePicker(
                 onChanged: (value) {
                   controller.countryCode = value.dialCode!;
@@ -95,37 +97,73 @@ class SignupView extends GetView<SignupController> {
             const SizedBox(
               height: 15,
             ),
+            // RichText(
+            //   textAlign: TextAlign.center,
+            //   text: TextSpan(
+            //       text: "joining our Apps means you agree with our",
+            //       style: Theme.of(context).textTheme.bodySmall!.copyWith(
+            //             color: greyColor,
+            //           ),
+            //       children: [
+            //         TextSpan(
+            //             text: " Terms of Service",
+            //             style: TextStyle(color: primaryColor),
+            //             recognizer: TapGestureRecognizer()
+            //               ..onTap = () {
+            //                 Get.toNamed(Routes.HTMLCONTENT, arguments: {
+            //                   'title': 'Terms & Conditions',
+            //                   'content': AppConst.termsOfService
+            //                 });
+            //               }),
+            //         const TextSpan(
+            //             text: " and", style: TextStyle(color: greyColor)),
+            //         TextSpan(
+            //             text: " Privacy Policy",
+            //             recognizer: TapGestureRecognizer()
+            //               ..onTap = () {
+            //                 Get.toNamed(Routes.HTMLCONTENT, arguments: {
+            //                   'title': 'Privacy Policy',
+            //                   'content': AppConst.privacyPolicy
+            //                 });
+            //               },
+            //             style: const TextStyle(color: primaryColor)),
+            //       ]),
+            // )
             RichText(
               textAlign: TextAlign.center,
               text: TextSpan(
-                  text: "joining our Apps means you agree with our",
-                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                        color: greyColor,
-                      ),
-                  children: [
-                    TextSpan(
-                        text: " Terms of Service",
-                        style: TextStyle(color: primaryColor),
-                        recognizer: TapGestureRecognizer()
-                          ..onTap = () {
-                            Get.toNamed(Routes.HTMLCONTENT, arguments: {
-                              'title': 'Terms & Conditions',
-                              'content': AppConst.termsOfService
-                            });
-                          }),
-                    const TextSpan(
-                        text: " and", style: TextStyle(color: greyColor)),
-                    TextSpan(
-                        text: " Privacy Policy",
-                        recognizer: TapGestureRecognizer()
-                          ..onTap = () {
-                            Get.toNamed(Routes.HTMLCONTENT, arguments: {
-                              'title': 'Privacy Policy',
-                              'content': AppConst.privacyPolicy
-                            });
-                          },
-                        style: const TextStyle(color: primaryColor)),
-                  ]),
+                style: Theme.of(context)
+                    .textTheme
+                    .bodySmall
+                    ?.copyWith(color: greyColor),
+                children: [
+                  TextSpan(text: parts[0]),
+                  TextSpan(
+                    text: "Terms of Service",
+                    style: const TextStyle(color: primaryColor),
+                    recognizer: TapGestureRecognizer()
+                      ..onTap = () {
+                        Get.toNamed(Routes.HTMLCONTENT, arguments: {
+                          'title': 'Terms & Conditions',
+                          'content': AppConst.termsOfService
+                        });
+                      },
+                  ),
+                  TextSpan(text: parts[1]),
+                  TextSpan(
+                    text: "Privacy Policy",
+                    style: const TextStyle(color: primaryColor),
+                    recognizer: TapGestureRecognizer()
+                      ..onTap = () {
+                        Get.toNamed(Routes.HTMLCONTENT, arguments: {
+                          'title': 'Privacy Policy',
+                          'content': AppConst.privacyPolicy
+                        });
+                      },
+                  ),
+                  TextSpan(text: parts.length > 2 ? parts[2] : ''),
+                ],
+              ),
             )
           ],
         ).paddingSymmetric(horizontal: 16));

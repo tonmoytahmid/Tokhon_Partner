@@ -80,10 +80,10 @@ class ManualPaymentView extends GetView<ManualPaymentController> {
                 height: 20,
               ),
               //select payment method
-              const Padding(
+              Padding(
                 padding: EdgeInsets.all(8.0),
                 child: Text(
-                  'Select the payment method',
+                  'Select the payment method'.tr,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
@@ -100,7 +100,7 @@ class ManualPaymentView extends GetView<ManualPaymentController> {
                       Radius.circular(8),
                     ),
                   ),
-                  hintText: "Select the payment method",
+                  hintText: "Select the payment method".tr,
                   items: <String>["Bkash", "Nagad"].map((String value) {
                     return value;
                   }).toList(),
@@ -109,10 +109,10 @@ class ManualPaymentView extends GetView<ManualPaymentController> {
                   },
                 ),
               ),
-              const Padding(
+              Padding(
                 padding: EdgeInsets.all(8.0),
                 child: Text(
-                  'Enter the transaction ID',
+                  'Enter the transaction ID'.tr,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,

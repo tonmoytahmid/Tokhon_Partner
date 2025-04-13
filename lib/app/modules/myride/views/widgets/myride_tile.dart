@@ -122,7 +122,7 @@ class MyRideTile extends StatelessWidget {
                                     fontWeight: FontWeight.bold,
                                     fontSize: 16,
                                   ),
-                                  overflow: TextOverflow.ellipsis,
+                                  overflow: TextOverflow.visible,
                                 ),
                               ),
                               const SizedBox(width: 20),
@@ -136,8 +136,8 @@ class MyRideTile extends StatelessWidget {
                             ],
                           ),
                           const SizedBox(height: 5),
-                          const Text(
-                            "Pickup point",
+                          Text(
+                            "Pickup point".tr,
                             style: TextStyle(color: greyColor),
                           ),
                           const SizedBox(height: 20),
@@ -155,11 +155,11 @@ class MyRideTile extends StatelessWidget {
                                         fontWeight: FontWeight.bold,
                                         fontSize: 16,
                                       ),
-                                      overflow: TextOverflow.ellipsis,
+                                      overflow: TextOverflow.visible,
                                     ),
                                     const SizedBox(height: 5),
-                                    const Text(
-                                      "Destination",
+                                    Text(
+                                      "Destination".tr,
                                       style: TextStyle(color: greyColor),
                                     ),
                                   ],

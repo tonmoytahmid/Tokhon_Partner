@@ -77,7 +77,7 @@ class HomeView extends GetView<HomeController> {
                 itemLabelStyle:
                     const TextStyle(fontSize: 10, color: whiteColor),
                 elevation: 1,
-                bottomBarItems: const [
+                bottomBarItems: [
                   BottomBarItem(
                     inActiveItem: Icon(
                       Icons.person,
@@ -87,7 +87,10 @@ class HomeView extends GetView<HomeController> {
                       Icons.person,
                       color: whiteColor,
                     ),
-                    itemLabel: 'Profile',
+                    //itemLabel: 'Profile',
+                    itemLabelWidget: Text('Profile'.tr,
+                        style:
+                            const TextStyle(color: whiteColor, fontSize: 10)),
                   ),
                   BottomBarItem(
                     inActiveItem: Icon(Icons.home, color: whiteColor),
@@ -95,7 +98,10 @@ class HomeView extends GetView<HomeController> {
                       Icons.home,
                       color: Colors.white,
                     ),
-                    itemLabel: 'Home',
+                    //itemLabel: 'Home',
+                    itemLabelWidget: Text('Home'.tr,
+                        style:
+                            const TextStyle(color: whiteColor, fontSize: 10)),
                   ),
                   BottomBarItem(
                     inActiveItem: Icon(
@@ -106,7 +112,10 @@ class HomeView extends GetView<HomeController> {
                       Icons.list,
                       color: whiteColor,
                     ),
-                    itemLabel: 'Rides',
+                    //itemLabel: 'Rides',
+                    itemLabelWidget: Text('Rides'.tr,
+                        style:
+                            const TextStyle(color: whiteColor, fontSize: 10)),
                   ),
                 ],
                 onTap: (index) {

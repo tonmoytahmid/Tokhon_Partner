@@ -5,6 +5,7 @@ import 'package:ridedriver/app/Theme/colors.dart';
 import 'package:ridedriver/app/global_controller.dart';
 import 'package:ridedriver/app/widgets/alert_dialog.dart';
 import 'package:ridedriver/const/const.dart';
+import 'package:ridedriver/services/localization_services.dart';
 
 import '../../../routes/app_pages.dart';
 import '../controllers/myaccount_controller.dart';
@@ -41,6 +42,18 @@ class MyaccountView extends GetView<MyaccountController> {
               'title': 'Safety Tips',
               'content': AppConst.safetyTips
             });
+          }),
+          _buildListTile(Icons.language_outlined, 'Change Language'.tr, () {
+            LocalizationService localizationService = LocalizationService();
+            if (Get.locale == const Locale('en', 'US')) {
+              localizationService.changeLocale('bn');
+            } else {
+              localizationService.changeLocale('en');
+            }
+            // Get.toNamed(Routes.HTMLCONTENT, arguments: {
+            //   'title': 'Safety Tips',
+            //   'content': AppConst.safetyTips
+            // });
           }),
           _buildListTile(Icons.privacy_tip, 'Privacy Policy', () {
             Get.toNamed(Routes.HTMLCONTENT, arguments: {
@@ -115,7 +128,7 @@ class MyaccountView extends GetView<MyaccountController> {
   Widget _buildListTile(IconData icon, String title, VoidCallback onTap) {
     return ListTile(
       leading: Icon(icon, color: primaryColor),
-      title: Text(title),
+      title: Text(title.tr),
       trailing: const Icon(Icons.arrow_forward_ios, color: greyColor, size: 16),
       onTap: onTap,
     );

@@ -23,7 +23,7 @@ class PaymentView extends GetView<PaymentController> {
         children: [
           const BackAppBar().paddingOnly(top: 10),
           Text(
-            "Select Payment Method",
+            "Select Payment Method".tr,
             style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(
@@ -34,7 +34,7 @@ class PaymentView extends GetView<PaymentController> {
               itemCount: controller.paymentMethod.length,
               itemBuilder: (context, index) {
                 return Obx(() => ListTile(
-                      title: Text(controller.paymentMethod[index].name),
+                      title: Text(controller.paymentMethod[index].name.tr),
                       trailing: Checkbox(
                         checkColor: primaryColor,
                         fillColor: WidgetStateProperty.all(whiteColor),
@@ -50,8 +50,19 @@ class PaymentView extends GetView<PaymentController> {
           const Expanded(child: SizedBox.shrink()),
           Obx(() => PrimaryBtn(
               text: controller.selectedIndex.value != null
-                  ? "Pay \$${controller.amount.value} via ${controller.paymentMethod[controller.selectedIndex.value!].name}"
-                  : "Pay \$${controller.amount.value}",
+                  ? 'pay_with'.trParams({
+                      'amount': controller.amount.value.toString(),
+                      'method': controller
+                          .paymentMethod[controller.selectedIndex.value!]
+                          .name
+                          .tr,
+                    })
+                  : 'pay_simple'.trParams({
+                      'amount': controller.amount.value.toString(),
+                    }),
+              // text: controller.selectedIndex.value != null
+              //     ? "Pay \$${controller.amount.value} via ${controller.paymentMethod[controller.selectedIndex.value!].name}"
+              //     : "Pay \$${controller.amount.value}",
               isActive: controller.selectedIndex.value != null,
               onPress: () {
                 controller.pay();
