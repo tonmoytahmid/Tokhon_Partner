@@ -27,25 +27,23 @@ class HomeView extends GetView<HomeController> {
               appBar: PreferredSize(
                 preferredSize: const Size.fromHeight(90),
                 child: AppBar(
-                  //  centerTitle: true,
+                  centerTitle:
+                      controller.currentIndex.value == 1 ? true : false,
                   title: controller.currentIndex.value == 1
                       ? const OnlineOfflinePage()
                       : Text(
                           'Tokhon',
                           style: Theme.of(context).textTheme.titleLarge,
                         ),
-
                   actions: [
                     Container(
-                      // margin: const EdgeInsets.only(top: 10),
-                      height: 48, width: 48,
-                      //  margin: const EdgeInsets.fromLTRB(0, 24, 16, 18),
+                      height: 48,
+                      width: 48,
                       decoration: BoxDecoration(
                         color: lightGreyColor,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       alignment: Alignment.center,
-                      //  padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
                       child: const SizedBox(
                         width: 24,
                         height: 24,

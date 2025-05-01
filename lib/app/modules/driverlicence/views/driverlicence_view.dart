@@ -13,8 +13,8 @@ driverLicenseView() {
       SizedBox(
         height: 16,
       ),
-      const Text(
-        'Vehicle license Number',
+      Text(
+        'Vehicle license Number'.tr,
         style: TextStyle(fontWeight: FontWeight.bold),
       ),
       SizedBox(
@@ -24,24 +24,24 @@ driverLicenseView() {
         width: Get.width,
         child: TextField(
           onChanged: (value) => controller.licenseNumber.value = value,
-          decoration: const InputDecoration(
-            labelText: 'Driver License Number',
+          decoration: InputDecoration(
+            labelText: 'Driver License Number'.tr,
             border: OutlineInputBorder(),
           ),
         ),
       ),
       const SizedBox(height: 16),
-      buildImageUploadSection('Driving Licence Image',
+      buildImageUploadSection('Driving Licence Image'.tr,
           controller.drivingLicenceImg, 'drivingLicenceImg', controller),
       const SizedBox(height: 16),
-      buildImageUploadSection('Vehicle Paper Image', controller.vehiclePaperImg,
-          'vehiclePaperImg', controller),
+      buildImageUploadSection('Vehicle Paper Image'.tr,
+          controller.vehiclePaperImg, 'vehiclePaperImg', controller),
       const SizedBox(height: 16),
       // buildImageUploadSection('Vehicle Pic with Number Plate',
       //     controller.vehiclePicFront, 'vehiclePicFront', controller),
       const SizedBox(height: 16),
       PrimaryBtn(
-          text: "Submit",
+          text: "Submit".tr,
           isActive: true,
           onPress: () {
             controller.createVehicle();

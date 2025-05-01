@@ -13,9 +13,9 @@ class VehicleinfoView extends GetView<AddvehicleController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const BackAppBar(title: 'Vehicle Information'),
-        const Text(
-          'Vehicle Image',
+        BackAppBar(title: 'Vehicle Information'.tr),
+        Text(
+          'Vehicle Image'.tr,
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
@@ -32,7 +32,7 @@ class VehicleinfoView extends GetView<AddvehicleController> {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: controller.vehicleImage.value.isEmpty
-                  ? const Center(child: Text('Tap to upload image'))
+                  ? Center(child: Text('Tap to upload image'.tr))
                   : Image.network(
                       controller.vehicleImage.value,
                       fit: BoxFit.cover,
@@ -45,7 +45,7 @@ class VehicleinfoView extends GetView<AddvehicleController> {
           if (controller.isTypesLoading.value) {
             return const CircularProgressIndicator();
           } else if (controller.vehicleTypes.isEmpty) {
-            return const Text("No vehicle types available.");
+            return Text("No vehicle types available.".tr);
           } else {
             return Container(
               padding: const EdgeInsets.all(10),
@@ -62,8 +62,8 @@ class VehicleinfoView extends GetView<AddvehicleController> {
                 value: controller.selectedVehicleTypeId.value.isEmpty
                     ? null
                     : controller.selectedVehicleTypeId.value,
-                hint: const Text(
-                  "Select a vehicle type",
+                hint: Text(
+                  "Select a vehicle type".tr,
                   style: TextStyle(
                     fontWeight: FontWeight.normal,
                     fontSize: 16,
@@ -85,29 +85,29 @@ class VehicleinfoView extends GetView<AddvehicleController> {
         const SizedBox(
           height: 16,
         ),
-        const Text(
-          'Plate Number',
+        Text(
+          'Plate Number'.tr,
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
         TextField(
           onChanged: controller.updatePlateNumber,
-          decoration: const InputDecoration(
+          decoration: InputDecoration(
             border: OutlineInputBorder(),
-            hintText: 'Enter vehicle plate number',
+            hintText: 'Enter vehicle plate number'.tr,
           ),
         ),
         const SizedBox(height: 16),
-        const Text(
-          'Vehicle Model',
+        Text(
+          'Vehicle Model'.tr,
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
         TextField(
           onChanged: controller.updateVehicleModel,
-          decoration: const InputDecoration(
+          decoration: InputDecoration(
             border: OutlineInputBorder(),
-            hintText: 'Enter vehicle model',
+            hintText: 'Enter vehicle model'.tr,
           ),
         ),
         // const SizedBox(height: 16),

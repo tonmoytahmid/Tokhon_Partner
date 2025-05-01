@@ -83,7 +83,7 @@ class EditprofileView extends GetView<EditprofileController> {
                 height: 20,
               ),
               CustomTextField(
-                text: "Email",
+                text: "Email".tr,
                 textController: controller.emailController,
                 readOnly: authenticateBy == "email" ? true : false,
               ),
@@ -91,13 +91,13 @@ class EditprofileView extends GetView<EditprofileController> {
                 height: 20,
               ),
               CustomTextField(
-                  text: "Address",
+                  text: "Address".tr,
                   textController: controller.addressController),
               const SizedBox(
                 height: 20,
               ),
               CustomTextField(
-                text: "Phone Number",
+                text: "Phone Number".tr,
                 textController: controller.phoneController,
                 readOnly: authenticateBy == "phone" ? true : false,
               ),

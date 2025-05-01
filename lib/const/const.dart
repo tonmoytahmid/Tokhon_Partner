@@ -10,7 +10,7 @@ class AppConst {
   static const String mapApi = "AIzaSyBlKitRPdkN2XFwHbEx2euQzweSvZDAZQA";
   static const String cloudinaryCloudName = "dfqnwkjav";
   static const String profilePic =
-      "https://pbs.twimg.com/media/FjU2lkcWYAgNG6d.jpg";
+      "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png";
   static const String privacyPolicy = """
   <h1>Privacy Policy</h1>
   <p>Tokhon Privacy Policy

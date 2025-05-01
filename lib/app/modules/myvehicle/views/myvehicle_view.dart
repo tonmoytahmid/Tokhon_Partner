@@ -134,8 +134,8 @@ class MyvehicleView extends GetView<MyvehicleController> {
       ),
       body: Column(
         children: [
-          const BackAppBar(
-            title: "My Vehicles",
+          BackAppBar(
+            title: "My Vehicles".tr,
           ).paddingSymmetric(horizontal: 16, vertical: 10),
 
           // No vehicles message

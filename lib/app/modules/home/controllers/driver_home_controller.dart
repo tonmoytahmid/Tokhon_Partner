@@ -42,7 +42,7 @@ class DriverHomeController extends GetxController
   var isServicesLoading = false.obs;
   RxList<Service> services = <Service>[].obs;
   RxList<Service> filteredServices = <Service>[].obs;
-
+  List<TextEditingController> priceControllers = [];
   RxString mylocation =
       "23.8184798,90.4161281".obs; // Example coordinates for 'mylocation'
   RxString anotherlocation =
@@ -66,7 +66,7 @@ class DriverHomeController extends GetxController
   void clearRideRequests() {
     rideRequests.clear();
     isBottomLoading.value = true;
-    loadingStatus.value = "Finding Ride Request..";
+    loadingStatus.value = "finding_ride_request";
   }
 
   void loadData() {
@@ -312,7 +312,7 @@ class DriverHomeController extends GetxController
 
   void onSkip() {
     isBottomLoading(true);
-    loadingStatus.value = "Finding Ride Request..";
+    loadingStatus.value = "finding_ride_request";
     rideRequests.removeAt(0);
     if (rideRequests.isNotEmpty) {
       isBottomLoading(false);
@@ -320,7 +320,7 @@ class DriverHomeController extends GetxController
     }
   }
 
-  void onBid() async {
+  void onBid(int index) async {
     try {
       final GlobalController globalController = Get.find<GlobalController>();
       // adminComission from service Vehicle
@@ -372,9 +372,9 @@ class DriverHomeController extends GetxController
       isBottomLoading(true);
       loadingStatus.value = "adding bid..";
       Map<String, dynamic> bidData = {
-        "rideRequestId": rideRequests[0].id,
+        "rideRequestId": rideRequests[index].id,
         "riderId": globalController.user.userId,
-        "bidAmount": double.parse(priceController.text),
+        "bidAmount": double.parse(priceControllers[index].text),
         "profilePic": globalController.user.profilePicture,
         "rating": globalController.user.rating,
         "name": globalController.user.name,
@@ -398,9 +398,9 @@ class DriverHomeController extends GetxController
                     "Bearer ${Get.find<GlobalController>().jwtToken}",
               },
               body: jsonEncode({
-                "rideRequestId": rideRequests[0].id,
+                "rideRequestId": rideRequests[index].id,
                 "riderId": globalController.user.userId,
-                "bidAmount": double.parse(priceController.text),
+                "bidAmount": double.parse(priceControllers[index].text),
                 "profilePic": globalController.user.profilePicture,
                 "rating": globalController.user.rating,
                 "name": globalController.user.name,
@@ -415,7 +415,7 @@ class DriverHomeController extends GetxController
 
       if (response.statusCode == 200) {
         loadingStatus.value = "Added bid. waiting for response".tr;
-        listenUpdate(rideRequests[0].id!);
+        listenUpdate(rideRequests[index].id!);
       } else if (response.statusCode == 500) {
         var jsonbody = jsonDecode(response.body);
         Get.snackbar(jsonbody["message"], jsonbody["error"]);
@@ -544,11 +544,21 @@ class DriverHomeController extends GetxController
             throw Exception(
                 "Unexpected response format: Expected List but got ${decodedData.runtimeType}");
           }
+          // decodedData.sort((a, b) {
+          //   DateTime aTime =
+          //       DateTime.tryParse(a['created_at'] ?? '') ?? DateTime(1970);
+          //   DateTime bTime =
+          //       DateTime.tryParse(b['created_at'] ?? '') ?? DateTime(1970);
+          //   return bTime.compareTo(aTime); // descending order
+          // });
 
           List<NormalRideRequest> rideList = decodedData.map((ride) {
             return NormalRideRequest.fromJson(ride as Map<String, dynamic>);
           }).toList();
-
+          for (var ride in rideList) {
+            priceControllers
+                .add(TextEditingController(text: ride.fare?.toString() ?? ''));
+          }
           rideRequests.clear();
           rideRequests.addAll(rideList);
           log("Total Rides Found: ${rideRequests.length}");
@@ -556,7 +566,8 @@ class DriverHomeController extends GetxController
           if (rideRequests.isNotEmpty) {
             log("First Ride Extra Details: ${rideRequests[0].extraDetails?["dateTimeRequired"]}");
 
-            if (loadingStatus.value.contains('finding')) {
+            if (loadingStatus.value.contains('finding') ||
+                loadingStatus.value.contains('Finding')) {
               isBottomLoading(false);
               offerPrice.value = rideRequests[0].fare ?? 0;
             }
@@ -647,5 +658,13 @@ class DriverHomeController extends GetxController
     } else {
       return null;
     }
+  }
+
+  @override
+  void onClose() {
+    for (var controller in priceControllers) {
+      controller.dispose();
+    }
+    super.onClose();
   }
 }

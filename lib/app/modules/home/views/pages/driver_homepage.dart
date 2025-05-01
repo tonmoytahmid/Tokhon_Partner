@@ -7,7 +7,6 @@ import 'package:ridedriver/app/widgets/map.dart/poly_line_controller.dart';
 import 'package:ridedriver/app/widgets/offer_price/offer_price.dart';
 import 'package:ridedriver/app/widgets/primary_btn.dart';
 import 'package:ridedriver/app/widgets/ride_info_card.dart';
-import 'package:ridedriver/app/widgets/secondary.dart';
 import 'package:ridedriver/const/const.dart';
 import 'package:ridedriver/utils.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -137,188 +136,319 @@ class RideRequest extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      child: Container(
-          decoration: const BoxDecoration(
-            color: whiteColor,
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(20),
-              topRight: Radius.circular(20),
-            ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              controller.isBottomLoading.value
-                  ? RideInfoCard(
-                      departureLocation: "dhaka, Mirpur",
-                      arrivalLocation: "Dhaka, Notun bazar",
-                      price: "350",
-                      driverName: "Md. Shihab Uddin",
-                      driverRating: 4.5,
-                      driverpic: AppConst.profilePic,
-                      onTap: () {})
-                  : RideInfoCard(
-                      seat: 0,
-                      departureTime: Utils().formatDateTime(
-                          controller.rideRequests[0].time ?? DateTime.now()),
-                      departureLocation: departureLocation ??
-                          controller.rideRequests[0].pickupPlace,
-                      arrivalLocation: arrivalLocation ??
-                          controller.rideRequests[0].destinationPlace,
-                      price:
-                          price ?? controller.rideRequests[0].fare.toString(),
-                      driverName: driverName ??
-                          controller.rideRequests[0].userName ??
-                          "Driver name",
-                      driverRating: driverRating ??
-                          controller.rideRequests[0].userRating ??
-                          0,
-                      // driverpic: controller.rideRequests[0].driverPic ??
-                      //     controller.rideRequests[0].userPic ??
-                      //     AppConst.profilePic,
-                      driverpic: controller
-                                  .rideRequests[0].driverPic?.isNotEmpty ==
-                              true
-                          ? controller.rideRequests[0].driverPic!
-                          : controller.rideRequests[0].userPic?.isNotEmpty ==
-                                  true
-                              ? controller.rideRequests[0].userPic!
-                              : AppConst.profilePic,
-                      onTap: () {}),
-              Obx(() {
-                if (controller.isBottomLoading.value) {
-                  return OfferPrice(controller: controller);
-                } else if (controller.rideRequests.isNotEmpty) {
-                  return OfferPrice(
+        child: Container(
+      decoration: const BoxDecoration(
+        color: whiteColor,
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
+      ),
+      child: Obx(() => ListView.builder(
+            shrinkWrap: true,
+            physics:
+                NeverScrollableScrollPhysics(), // or remove if you want scroll
+            itemCount: controller.isBottomLoading.value
+                ? 0
+                : controller.rideRequests.length,
+            itemBuilder: (context, index) {
+              final ride = controller.isBottomLoading.value
+                  ? null
+                  : controller.rideRequests[index];
+              RxDouble localOfferPrice = (ride?.fare ?? 0.0).obs;
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  controller.isBottomLoading.value
+                      ? RideInfoCard(
+                          departureLocation: "Dhaka, Mirpur",
+                          arrivalLocation: "Dhaka, Notun Bazar",
+                          price: "350",
+                          driverName: "Md. Shihab Uddin",
+                          driverRating: 4.5,
+                          driverpic: AppConst.profilePic,
+                          onTap: () {})
+                      : RideInfoCard(
+                          seat: 0,
+                          departureTime: Utils()
+                              .formatDateTime(ride!.time ?? DateTime.now()),
+                          departureLocation:
+                              departureLocation ?? ride.pickupPlace,
+                          arrivalLocation:
+                              arrivalLocation ?? ride.destinationPlace,
+                          price: price ?? ride.fare.toString(),
+                          driverName:
+                              driverName ?? ride.userName ?? "Driver name",
+                          driverRating: driverRating ?? ride.userRating ?? 0,
+                          driverpic: ride.driverPic?.isNotEmpty == true
+                              ? ride.driverPic!
+                              : ride.userPic?.isNotEmpty == true
+                                  ? ride.userPic!
+                                  : AppConst.profilePic,
+                          onTap: () {}),
+
+                  // OfferPrice(offerPrice: localOfferPrice),
+                  OfferPrice(
+                    textController: controller.priceControllers[index],
                     controller: controller,
-                    price: controller.rideRequests[0].fare,
-                  );
-                } else {
-                  // Handle the case where rideRequests is empty
-                  return OfferPrice(
-                      controller: controller); // or show an empty state
-                }
-              }),
-              const SizedBox(
-                height: 10,
-              ),
-              // show labourRequired or not & outside city or inside city
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  if (!controller.isBottomLoading.value)
-                    Row(
-                      children: [
-                        Visibility(
-                          visible:
-                              controller.rideRequests[0].extraDetails != null
-                                  ? controller.rideRequests[0]
-                                          .extraDetails!["outsideCity"] ??
-                                      false
-                                  : false,
-                          child: Text(
-                            controller.rideRequests[0].extraDetails != null
-                                ? controller.rideRequests[0]
-                                            .extraDetails!["outsideCity"] ??
-                                        false
-                                    ? "Outside City"
-                                    : "Inside City"
-                                : "Inside City",
-                            style: Theme.of(context).textTheme.bodyLarge,
-                          ),
-                        ),
-                        const SizedBox(
-                          width: 16,
-                        ),
-                        Visibility(
-                          visible:
-                              controller.rideRequests[0].extraDetails != null
-                                  ? controller.rideRequests[0]
-                                          .extraDetails!["labourRequired"] ??
-                                      false
-                                  : false,
-                          child: Text(
-                            "${controller.rideRequests[0].extraDetails!["labourNeed"]} Labour Required",
-                            style: Theme.of(context).textTheme.bodyLarge,
-                          ),
-                        ),
-                      ],
-                    ).paddingSymmetric(horizontal: 16),
-                ],
-              ),
-              if (!controller.isBottomLoading.value)
-                Visibility(
-                  visible: controller.rideRequests[0].extraDetails != null
-                      ? controller
-                              .rideRequests[0].extraDetails!["productType"] !=
-                          null
-                      : false,
-                  child: Text(
-                    "Product Type: ${controller.rideRequests[0].extraDetails!["productType"]}",
-                    style: Theme.of(context).textTheme.bodyLarge,
-                  ).paddingSymmetric(horizontal: 16),
-                ),
-              if (!controller.isBottomLoading.value)
-                Visibility(
-                  visible: controller.rideRequests[0].extraDetails != null
-                      ? controller.rideRequests[0]
-                              .extraDetails!["dateTimeRequired"] ??
-                          false
-                      : false,
-                  child: Text(
-                    controller.rideRequests[0].extraDetails != null
-                        ? controller.rideRequests[0]
-                                    .extraDetails!["dateTimeRequired"] ??
-                                false
-                            ? "Time: ${controller.rideRequests[0].time.toString()}"
-                            : ""
-                        : "",
-                    style: Theme.of(context).textTheme.bodyLarge,
+                    price: localOfferPrice.value,
                   ),
-                ),
-              const SizedBox(
-                height: 10,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Obx(() => PrimaryBtn(
+                  const SizedBox(height: 10),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      if (!controller.isBottomLoading.value)
+                        Row(
+                          children: [
+                            Visibility(
+                              visible: ride!.extraDetails != null
+                                  ? ride.extraDetails!["outsideCity"] ?? false
+                                  : false,
+                              child: Text(
+                                ride.extraDetails != null
+                                    ? ride.extraDetails!["outsideCity"] ?? false
+                                        ? "Outside City"
+                                        : "Inside City"
+                                    : "Inside City",
+                                style: Theme.of(context).textTheme.bodyLarge,
+                              ),
+                            ),
+                            const SizedBox(width: 16),
+                            Visibility(
+                              visible: ride.extraDetails != null
+                                  ? ride.extraDetails!["labourRequired"] ??
+                                      false
+                                  : false,
+                              child: Text(
+                                "${ride.extraDetails!["labourNeed"]} Labour Required",
+                                style: Theme.of(context).textTheme.bodyLarge,
+                              ),
+                            ),
+                          ],
+                        ).paddingSymmetric(horizontal: 16),
+                    ],
+                  ),
+                  if (!controller.isBottomLoading.value)
+                    Visibility(
+                      visible: ride!.extraDetails != null
+                          ? ride.extraDetails!["productType"] != null
+                          : false,
+                      child: Text(
+                        "Product Type: ${ride.extraDetails!["productType"]}",
+                        style: Theme.of(context).textTheme.bodyLarge,
+                      ).paddingSymmetric(horizontal: 16),
+                    ),
+                  if (!controller.isBottomLoading.value)
+                    Visibility(
+                      visible: ride!.extraDetails != null
+                          ? ride.extraDetails!["dateTimeRequired"] ?? false
+                          : false,
+                      child: Text(
+                        ride.extraDetails != null &&
+                                ride.extraDetails!["dateTimeRequired"] != false
+                            ? "Time: ${ride.time.toString()}"
+                            : "",
+                        style: Theme.of(context).textTheme.bodyLarge,
+                      ),
+                    ),
+                  const SizedBox(height: 10),
+                  Align(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: PrimaryBtn(
                         isActive: true,
                         onPress: () {
-                          controller.onBid();
+                          controller.onBid(index);
                         },
                         isLoading: false,
                         height: 44,
-                        width: Get.width * 0.5,
+                        width: double.infinity,
                         text: "bid_for_bdt".trParams(
-                            {"amount": controller.offerPrice.toString()}),
-                        //text: 'BID for BDT ${controller.offerPrice}'
-                      )),
+                            {"amount": localOfferPrice.value.toString()}),
+                      ),
+                    ),
+                  ),
 
-                  //accept or skip
-                  SecondaryBtn(
-                      isActive: true,
-                      onPress: () {
-                        controller.onSkip();
-                        // debugPrint("Skip");
-                        // controller.isBottomLoading.value = true;
-                        // Future.delayed(const Duration(seconds: 10), () {
-                        //   controller.isBottomLoading.value = false;
-                        //   controller.mylocation("23.8244648,90.4174981");
-                        // });
-                      },
-                      isLoading: false,
-                      height: 44,
-                      width: Get.width * 0.38,
-                      text: 'Skip'.tr),
+                  const SizedBox(height: 5),
                 ],
-              ).paddingSymmetric(horizontal: 16, vertical: 5),
-              const SizedBox(
-                height: 5,
-              )
-            ],
+              );
+            },
           )),
-    );
+      // child: Column(
+      //   crossAxisAlignment: CrossAxisAlignment.start,
+      //   children: [
+      //     controller.isBottomLoading.value
+      //         ? RideInfoCard(
+      //             departureLocation: "dhaka, Mirpur",
+      //             arrivalLocation: "Dhaka, Notun bazar",
+      //             price: "350",
+      //             driverName: "Md. Shihab Uddin",
+      //             driverRating: 4.5,
+      //             driverpic: AppConst.profilePic,
+      //             onTap: () {})
+      //         : RideInfoCard(
+      //             seat: 0,
+      //             departureTime: Utils().formatDateTime(
+      //                 controller.rideRequests[0].time ?? DateTime.now()),
+      //             departureLocation: departureLocation ??
+      //                 controller.rideRequests[0].pickupPlace,
+      //             arrivalLocation: arrivalLocation ??
+      //                 controller.rideRequests[0].destinationPlace,
+      //             price:
+      //                 price ?? controller.rideRequests[0].fare.toString(),
+      //             driverName: driverName ??
+      //                 controller.rideRequests[0].userName ??
+      //                 "Driver name",
+      //             driverRating: driverRating ??
+      //                 controller.rideRequests[0].userRating ??
+      //                 0,
+      //             // driverpic: controller.rideRequests[0].driverPic ??
+      //             //     controller.rideRequests[0].userPic ??
+      //             //     AppConst.profilePic,
+      //             driverpic: controller
+      //                         .rideRequests[0].driverPic?.isNotEmpty ==
+      //                     true
+      //                 ? controller.rideRequests[0].driverPic!
+      //                 : controller.rideRequests[0].userPic?.isNotEmpty ==
+      //                         true
+      //                     ? controller.rideRequests[0].userPic!
+      //                     : AppConst.profilePic,
+      //             onTap: () {}),
+
+      //     Obx(() {
+      //       if (controller.isBottomLoading.value) {
+      //         return OfferPrice(controller: controller);
+      //       } else if (controller.rideRequests.isNotEmpty) {
+      //         return OfferPrice(
+      //           controller: controller,
+      //           price: controller.rideRequests[0].fare,
+      //         );
+      //       } else {
+      //         // Handle the case where rideRequests is empty
+      //         return OfferPrice(
+      //             controller: controller); // or show an empty state
+      //       }
+      //     }),
+      //     const SizedBox(
+      //       height: 10,
+      //     ),
+      //     // show labourRequired or not & outside city or inside city
+      //     Row(
+      //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      //       children: [
+      //         if (!controller.isBottomLoading.value)
+      //           Row(
+      //             children: [
+      //               Visibility(
+      //                 visible:
+      //                     controller.rideRequests[0].extraDetails != null
+      //                         ? controller.rideRequests[0]
+      //                                 .extraDetails!["outsideCity"] ??
+      //                             false
+      //                         : false,
+      //                 child: Text(
+      //                   controller.rideRequests[0].extraDetails != null
+      //                       ? controller.rideRequests[0]
+      //                                   .extraDetails!["outsideCity"] ??
+      //                               false
+      //                           ? "Outside City"
+      //                           : "Inside City"
+      //                       : "Inside City",
+      //                   style: Theme.of(context).textTheme.bodyLarge,
+      //                 ),
+      //               ),
+      //               const SizedBox(
+      //                 width: 16,
+      //               ),
+      //               Visibility(
+      //                 visible:
+      //                     controller.rideRequests[0].extraDetails != null
+      //                         ? controller.rideRequests[0]
+      //                                 .extraDetails!["labourRequired"] ??
+      //                             false
+      //                         : false,
+      //                 child: Text(
+      //                   "${controller.rideRequests[0].extraDetails!["labourNeed"]} Labour Required",
+      //                   style: Theme.of(context).textTheme.bodyLarge,
+      //                 ),
+      //               ),
+      //             ],
+      //           ).paddingSymmetric(horizontal: 16),
+      //       ],
+      //     ),
+      //     if (!controller.isBottomLoading.value)
+      //       Visibility(
+      //         visible: controller.rideRequests[0].extraDetails != null
+      //             ? controller
+      //                     .rideRequests[0].extraDetails!["productType"] !=
+      //                 null
+      //             : false,
+      //         child: Text(
+      //           "Product Type: ${controller.rideRequests[0].extraDetails!["productType"]}",
+      //           style: Theme.of(context).textTheme.bodyLarge,
+      //         ).paddingSymmetric(horizontal: 16),
+      //       ),
+      //     if (!controller.isBottomLoading.value)
+      //       Visibility(
+      //         visible: controller.rideRequests[0].extraDetails != null
+      //             ? controller.rideRequests[0]
+      //                     .extraDetails!["dateTimeRequired"] ??
+      //                 false
+      //             : false,
+      //         child: Text(
+      //           controller.rideRequests[0].extraDetails != null
+      //               ? controller.rideRequests[0]
+      //                           .extraDetails!["dateTimeRequired"] ??
+      //                       false
+      //                   ? "Time: ${controller.rideRequests[0].time.toString()}"
+      //                   : ""
+      //               : "",
+      //           style: Theme.of(context).textTheme.bodyLarge,
+      //         ),
+      //       ),
+      //     const SizedBox(
+      //       height: 10,
+      //     ),
+      //     Row(
+      //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      //       children: [
+      //         Obx(() => PrimaryBtn(
+      //               isActive: true,
+      //               onPress: () {
+      //                 controller.onBid();
+      //               },
+      //               isLoading: false,
+      //               height: 44,
+      //               width: Get.width * 0.5,
+      //               text: "bid_for_bdt".trParams(
+      //                   {"amount": controller.offerPrice.toString()}),
+      //               //text: 'BID for BDT ${controller.offerPrice}'
+      //             )),
+
+      //         //accept or skip
+      //         SecondaryBtn(
+      //             isActive: true,
+      //             onPress: () {
+      //               controller.onSkip();
+      //               // debugPrint("Skip");
+      //               // controller.isBottomLoading.value = true;
+      //               // Future.delayed(const Duration(seconds: 10), () {
+      //               //   controller.isBottomLoading.value = false;
+      //               //   controller.mylocation("23.8244648,90.4174981");
+      //               // });
+      //             },
+      //             isLoading: false,
+      //             height: 44,
+      //             width: Get.width * 0.38,
+      //             text: 'Skip'.tr),
+      //       ],
+      //     ).paddingSymmetric(horizontal: 16, vertical: 5),
+      //     const SizedBox(
+      //       height: 5,
+      //     )
+      //   ],
+      // )),
+    ));
   }
 }
 
