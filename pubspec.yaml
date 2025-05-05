@@ -3,7 +3,7 @@ description: "A new Flutter project."
 
 publish_to: "none"
 
-version: 1.0.9+9
+version: 1.0.9+11
 
 environment:
   sdk: ^3.5.4
@@ -51,10 +51,10 @@ dependencies:
   hive: ^2.2.3
   hive_flutter: ^1.1.0
   permission_handler: ^11.3.1
-  barikoi_maps_place_picker:
-    path: /Users/shamim/Desktop/Shamim/programming/Flutter/barikoi_map_place_picker
-
   maplibre_gl: ^0.21.0
+  barikoi_maps_place_picker:
+    git:
+      url: https://github.com/barikoi/barikoi_map_place_picker.git
   upgrader: ^11.3.1
   flutter_local_notifications: ^19.0.0
   firebase_messaging: ^15.2.5

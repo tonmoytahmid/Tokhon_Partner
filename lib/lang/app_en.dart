@@ -19,4 +19,8 @@ const Map<String, String> enUS = {
   'pay_with': 'Pay @amount via @method',
   'pay_simple': 'Pay \$@amount',
   'passenger_paid_by': 'Passenger paid by @method',
+  "thanks_ride_finishing_message": "@name, Thanks for your Ride",
+  "tk_amount": "TK @amount",
+  "pay_admin_charge":
+      "You have to pay admin charge ৳@amount in advance from your wallet."
 };

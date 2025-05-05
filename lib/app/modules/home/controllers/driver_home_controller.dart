@@ -42,7 +42,8 @@ class DriverHomeController extends GetxController
   var isServicesLoading = false.obs;
   RxList<Service> services = <Service>[].obs;
   RxList<Service> filteredServices = <Service>[].obs;
-  List<TextEditingController> priceControllers = [];
+  RxList<TextEditingController> priceControllers =
+      <TextEditingController>[].obs;
   RxString mylocation =
       "23.8184798,90.4161281".obs; // Example coordinates for 'mylocation'
   RxString anotherlocation =
@@ -212,11 +213,9 @@ class DriverHomeController extends GetxController
                   return Container();
                 }
 
-                // Determine which list of services to display (filtered or all)
                 List<Service> availableServices =
                     filteredServices.isNotEmpty ? filteredServices : services;
 
-                // If no services are available for the selected vehicle, display a message
                 if (availableServices.isEmpty) {
                   return Text("No services available for this vehicle.".tr);
                 } else {
@@ -324,50 +323,66 @@ class DriverHomeController extends GetxController
     try {
       final GlobalController globalController = Get.find<GlobalController>();
       // adminComission from service Vehicle
-      // double adminCommissionNeed =
-      //     (globalController.settings.commission! / 100) *
-      //         double.parse(priceController.text);
 
-      // Ensure driver has enough balance for admin commission
-      // if (!globalController.hasSufficientFunds(adminCommissionNeed.toInt())) {
-      //   Get.defaultDialog(
-      //     title: '',
-      //     content: Column(
-      //       mainAxisSize: MainAxisSize.min,
-      //       children: [
-      //         Image.asset("assets/icon/sadwallet.png", height: 50, width: 50),
-      //         const SizedBox(height: 16),
-      //         const Text(
-      //           'Insufficient Balance',
-      //           style: TextStyle(
-      //             fontSize: 20,
-      //             fontWeight: FontWeight.bold,
-      //           ),
-      //           textAlign: TextAlign.center,
-      //         ),
-      //         const SizedBox(height: 8),
-      //         Text(
-      //           'You have to pay admin Charge $adminCommissionNeed\$ in advance from your wallet.',
-      //           style: const TextStyle(fontSize: 16),
-      //           textAlign: TextAlign.center,
-      //         ),
-      //         const SizedBox(height: 24),
-      //         PrimaryBtn(
-      //             text: "Topup Now",
-      //             isActive: true,
-      //             onPress: () {
-      //               Get.toNamed(Routes.ADDTOWALLET,
-      //                   arguments: Routes.BID_RESPONSE);
-      //             },
-      //             isLoading: false,
-      //             height: 54,
-      //             width: Get.width)
-      //       ],
-      //     ),
-      //     radius: 10.0,
-      //   );
-      //   return;
-      // }
+      double totalFare = double.tryParse(priceControllers[index].text) ?? 0;
+      double adminCommissionNeed =
+          (globalController.settings.commission! / 100) * totalFare;
+
+      //Ensure driver has enough balance for admin commission
+      if (!globalController.hasSufficientFunds(adminCommissionNeed.toInt())) {
+        Get.defaultDialog(
+          title: '',
+          content: Stack(
+            children: [
+              Positioned(
+                  top: -5,
+                  right: 1,
+                  child: IconButton(
+                      onPressed: () {
+                        Get.back();
+                      },
+                      icon: Icon(Icons.close))),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Image.asset("assets/icon/sadwallet.png",
+                      height: 50, width: 50),
+                  const SizedBox(height: 16),
+                  Text(
+                    'Insufficient Balance'.tr,
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    "pay_admin_charge".trParams(
+                        {'amount': adminCommissionNeed.toStringAsFixed(0)}),
+                    // 'You have to pay admin Charge $adminCommissionNeed\$ in advance from your wallet.'.tr,
+                    style: const TextStyle(fontSize: 16),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 24),
+                  PrimaryBtn(
+                      text: "Topup Now".tr,
+                      isActive: true,
+                      onPress: () {
+                        Get.toNamed(Routes.ADDTOWALLET,
+                            arguments: Routes.BID_RESPONSE);
+                      },
+                      isLoading: false,
+                      height: 54,
+                      width: Get.width)
+                ],
+              ),
+            ],
+          ),
+          radius: 10.0,
+        );
+        return;
+      }
 
       isBottomLoading(true);
       loadingStatus.value = "adding bid..";
@@ -422,6 +437,7 @@ class DriverHomeController extends GetxController
         onSkip();
       }
     } catch (e) {
+      print(e.toString());
       Get.snackbar("Failed", "Failed to add bid");
       onSkip();
     }
@@ -544,13 +560,6 @@ class DriverHomeController extends GetxController
             throw Exception(
                 "Unexpected response format: Expected List but got ${decodedData.runtimeType}");
           }
-          // decodedData.sort((a, b) {
-          //   DateTime aTime =
-          //       DateTime.tryParse(a['created_at'] ?? '') ?? DateTime(1970);
-          //   DateTime bTime =
-          //       DateTime.tryParse(b['created_at'] ?? '') ?? DateTime(1970);
-          //   return bTime.compareTo(aTime); // descending order
-          // });
 
           List<NormalRideRequest> rideList = decodedData.map((ride) {
             return NormalRideRequest.fromJson(ride as Map<String, dynamic>);
@@ -635,6 +644,11 @@ class DriverHomeController extends GetxController
   //     Get.snackbar("Failed to retrive request", "$e. Try again");
   //   }
   // }
+
+  void onPriceChanged(int index, String value) {
+    priceControllers[index].text = value;
+    update();
+  }
 
   void getServices() {
     isServicesLoading(true);

@@ -1,36 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ridedriver/app/Theme/colors.dart';
-import 'package:ridedriver/app/widgets/offer_price/offer_price_controller.dart';
+import 'package:ridedriver/app/modules/home/controllers/driver_home_controller.dart';
 
 class OfferPrice extends StatelessWidget {
-  final TextEditingController textController;
-  const OfferPrice({
+  final int index;
+  OfferPrice({
     super.key,
-    required this.textController,
-    required this.controller,
-    this.price,
+    required this.index,
   });
-
-  final OfferPriceController controller;
-  final double? price;
+  final DriverHomeController driverHomeController =
+      Get.find<DriverHomeController>();
 
   @override
   Widget build(BuildContext context) {
     FocusNode node = FocusNode();
     var isEditing = false.obs;
 
-    // Only set the text if it's different from the current value
-    if (price != null && controller.priceController.text != price.toString()) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        controller.priceController.text = price.toString();
-      });
-    }
-
     return Column(
       children: [
         Text(
-          "Your Offer",
+          "Your Offer".tr,
           style: Theme.of(context).textTheme.bodyMedium,
         ),
         const SizedBox(
@@ -39,28 +29,16 @@ class OfferPrice extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // -10 button 120$ +10 button
-            // GestureDetector(
-            //     onTap: () {
-            //       // if (controller.offer.value > 10) {
-            //       //   controller.offer.value -= 10;
-            //       // }
-            //     },
-            //     child: const Icon(Icons.remove_circle_outline)),
             const SizedBox(
               width: 20,
             ),
-            // Obx(() => Text(
-            //       "৳ ${controller.offerPrice.value}",
-            //       style: Theme.of(context).textTheme.titleLarge,
-            //     )),
             Text("৳", style: Theme.of(context).textTheme.titleLarge),
             SizedBox(
                 width: 120,
                 child: TextFormField(
                   keyboardType: TextInputType.number,
                   focusNode: node,
-                  controller: textController,
+                  controller: driverHomeController.priceControllers[index],
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.titleLarge,
                   onChanged: (String text) {
@@ -68,7 +46,9 @@ class OfferPrice extends StatelessWidget {
                         text.replaceAll(RegExp(r'[^\d.]'), '');
                     if (sanitizedValue.isNotEmpty &&
                         double.tryParse(sanitizedValue) != null) {
-                      // controller.offerPrice(double.parse(sanitizedValue));
+                      driverHomeController.priceControllers[index].text =
+                          sanitizedValue;
+                      driverHomeController.priceControllers.refresh();
                     }
                   },
                   onEditingComplete: () {
@@ -90,7 +70,6 @@ class OfferPrice extends StatelessWidget {
             ),
             Obx(() => GestureDetector(
                 onTap: () {
-                  // node.focusInDirection(TraversalDirection.up);
                   if (node.hasFocus) {
                     node.unfocus();
                     isEditing(false);
@@ -98,8 +77,6 @@ class OfferPrice extends StatelessWidget {
                     node.requestFocus();
                     isEditing(true);
                   }
-
-                  // controller.offer.value += 10;
                 },
                 child: Icon(isEditing.value
                     ? Icons.done

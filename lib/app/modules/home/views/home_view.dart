@@ -27,6 +27,7 @@ class HomeView extends GetView<HomeController> {
               appBar: PreferredSize(
                 preferredSize: const Size.fromHeight(90),
                 child: AppBar(
+                  forceMaterialTransparency: true,
                   centerTitle:
                       controller.currentIndex.value == 1 ? true : false,
                   title: controller.currentIndex.value == 1

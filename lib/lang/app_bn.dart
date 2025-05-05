@@ -52,19 +52,19 @@ const Map<String, String> bnBD = {
   "View on Map": "ম্যাপে দেখুন",
   "You are offline": "আপনি অফলাইনে আছেন",
   "Please go online to start receiving requests":
-      "অনুরোধ গ্রহণ করতে অনুগ্রহ করে অনলাইনে যান",
+      "ট্রিপ ধরতে অনুগ্রহ করে অনলাইনে যান",
   "Go Online": "অনলাইনে যান",
-  "bid_for_bdt": "৳@amount বিড করুন",
+  "bid_for_bdt": "৳@amount বিড নিশ্চিত করুন",
   "Skip": "এড়িয়ে যান",
   "Select a vehicle and service to go online":
-      "অনলাইনে যেতে একটি যানবাহন এবং পরিষেবা নির্বাচন করুন",
+      "অনলাইনে যেতে যানবাহন নির্বাচন করুন",
   "Select Service": "পরিষেবা নির্বাচন করুন",
   "Online": "অনলাইন",
   "Offline": "অফলাইন",
   "No services available for this vehicle.":
       "এই যানবাহনের জন্য কোন পরিষেবা উপলব্ধ নেই।",
   "Which Service You want to Provide?": "আপনি কোন পরিষেবা দিতে চান?",
-  "finding_ride_request": "রাইড অনুরোধ খোঁজা হচ্ছে...",
+  "finding_ride_request": "ট্রিপ খোঁজা হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...",
   "Running": "চলমান",
   "NID Back Side": "এনআইডি পিছনের দিক",
   "NID Front Side": "এনআইডি সামনের দিক",
@@ -73,8 +73,9 @@ const Map<String, String> bnBD = {
   "Upload nid photo": "এনআইডি ফটো আপলোড করুন",
   "Continue": "কন্টিনিউ",
   "Added bid. waiting for response":
-      "বিড যোগ করা হয়েছে। প্রতিক্রিয়ার জন্য অপেক্ষা করুন",
-  "bid accepted. waiting for payment..": "বিড গৃহীত, পেমেন্টের অপেক্ষায়..",
+      "আপনার  বিডটি কাস্টমার এর কাছে পাঠানো হয়েছে ,দয়া করে অপেক্ষা করুন কাস্টমারের রিপ্লাই দেওয়া পর্যন্ত , অথবা পরবর্তিতে আপনার রাইড চলমান চেক করুন",
+  "bid accepted. waiting for payment..":
+      "আপনার বিডটি গ্রহণ করা হয়েছে ,এখন পেমেন্টের জন্য অপেক্ষা করুন..",
   "Destination": "গন্তব্য",
   "Pickup point": "পিকআপ পয়েন্ট",
   "Select the payment method": "পেমেন্ট পদ্ধতি নির্বাচন করুন",
@@ -107,4 +108,18 @@ const Map<String, String> bnBD = {
   "Driving Licence Image": "ড্রাইভিং লাইসেন্সের ছবি",
   "Vehicle Paper Image": "যানবাহন কাগজের ছবি",
   "Submit": "জমা দিন",
+  "Your Offer": "ভাড়া ইডিট করুন",
+  "Write a review": "একটি রিভিউ লিখুন",
+  "Share your experience": "আপনার অভিজ্ঞতা শেয়ার করুন",
+  "thanks_ride_finishing_message": "@name, আপনার যাত্রার জন্য ধন্যবাদ",
+  "We hope you enjoyed your ride..":
+      "আমরা আশা করি আপনি আপনার যাত্রা উপভোগ করেছেন..",
+  "Total Fare": "মোট ভাড়া",
+  "tk_amount": "@amount টাকা",
+  "Insufficient Balance": "পর্যাপ্ত ব্যালেন্স নেই",
+  "pay_admin_charge":
+      "এই ট্রিপটি ধরতে আপনার ওয়ালেট সর্বনিম্ম ৳@amount ব্যালেঞ্চ রাখুন।",
+  "Topup Now": "টপআপ করুন",
+  "Payment": "পেমেন্ট",
+  "Add Vehicle": "যানবাহন যোগ করুন",
 };

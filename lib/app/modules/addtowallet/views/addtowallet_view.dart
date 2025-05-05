@@ -23,7 +23,7 @@ class AddToWalletView extends GetView<AddToWalletController> {
               _buildAmountButtons(),
               const SizedBox(height: 16),
               PrimaryBtn(
-                  text: "Payment",
+                  text: "Payment".tr,
                   isActive: true,
                   onPress: () {
                     controller.topUp();

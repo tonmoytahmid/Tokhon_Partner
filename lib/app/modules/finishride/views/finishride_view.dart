@@ -28,14 +28,15 @@ class FinishrideView extends GetView<FinishrideController> {
             height: 33,
           ),
           Text(
-            "${rideInfo.driverName}, Thanks for your Ride",
+            "thanks_ride_finishing_message"
+                .trParams({"name": rideInfo.userName!}),
             style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(
             height: 20,
           ),
           Text(
-            "We hope you enjoyed your ride..",
+            "We hope you enjoyed your ride..".tr,
             style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(
@@ -45,12 +46,13 @@ class FinishrideView extends GetView<FinishrideController> {
           Row(
             children: [
               Text(
-                "Total Fare",
+                "Total Fare".tr,
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               const Spacer(),
               Text(
-                "Tk ${rideInfo.fare}",
+                //   "Tk ${rideInfo.fare}",
+                "tk_amount".trParams({"amount": rideInfo.fare.toString()}),
                 style: Theme.of(context).textTheme.titleLarge,
               ),
             ],
@@ -82,7 +84,7 @@ class FinishrideView extends GetView<FinishrideController> {
           const SizedBox(
             height: 20,
           ),
-          Text("Share your experience",
+          Text("Share your experience".tr,
               style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(
             height: 20,
@@ -129,7 +131,7 @@ class FinishrideView extends GetView<FinishrideController> {
           ),
           CustomTextField(
             textController: controller.reviewController,
-            text: "Write a review",
+            text: "Write a review".tr,
             maxline: 4,
           ),
           const SizedBox(
