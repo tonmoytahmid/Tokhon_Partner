@@ -38,11 +38,11 @@ class EditprofileController extends GetxController {
 
   updateUser() async {
     if (formKey.currentState!.validate() &&
-        profilePic.isNotEmpty &&
-        nidPhoto.isNotEmpty &&
-        phoneController.text.isNotEmpty &&
-        emailController.text.isNotEmpty &&
-        addressController.text.isNotEmpty &&
+        // profilePic.isNotEmpty &&
+        // nidPhoto.isNotEmpty &&
+        // phoneController.text.isNotEmpty &&
+        // emailController.text.isNotEmpty &&
+        // addressController.text.isNotEmpty &&
         nameController.text.isNotEmpty &&
         selectedGender != null) {
       //update user info

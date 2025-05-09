@@ -15,15 +15,13 @@ class SplashscreenView extends GetView<SplashscreenController> {
 
     // Determine the initial route based on the JWT token.
     String determineInitialRoute() {
-      if (globalController.jwtToken.isNotEmpty) {
+      if (globalController.jwtToken.isNotEmpty &&
+          globalController.user.name != null) {
         return Routes.HOME;
       } else {
         return Routes.SIGNUP;
       }
-//return globalController.jwtToken.isNotEmpty&&globalController.user ? : Routes.SIGNUP;
     }
-
-    // Start navigation logic after a delay.
 
     return Scaffold(
       body: Obx(() {

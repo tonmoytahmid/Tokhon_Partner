@@ -21,27 +21,12 @@ class GlobalController extends GetxController {
   RxList<Service> services = <Service>[].obs;
   late GlobalSettings settings;
   late UserModel user;
-  //  = UserModel(
-  //     userId: 2,
-  //     name: "Md. Shihab Uddin",
-  //     profilePicture:
-  //         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcyI9Cvp53aaP9XeRn-ZKbJDH2QaWC72O26A&s",
-  //     userType: 'driver',
-  //     isVerified: true,
-  //     walletBalance: "100",
-  //     gender: "Male",
-  //     rating: 5,
-  //     createdAt: DateTime.now(),
-  //     updatedAt: DateTime.now(),
-  //     phoneNumber: "01618938920");
 
   String jwtToken = "";
-  // ="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoyLCJpYXQiOjE3MjQ0MjU1NjB9.RMr59lkWwxJH982JVpj9HVStznWufWtHNwHaRTqc2Aw";
-  //"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJpYXQiOjE3MjExOTk2MTZ9.d18_FgOOYkO3vYotavXmdcID9Ty9LXIDB5tlNDSA5Ws";
   String fcmToken = "";
 
-  var isLoading = true.obs; // Loading indicator
-  var hasInternet = true.obs; // Internet connection status
+  var isLoading = true.obs;
+  var hasInternet = true.obs;
 
   @override
   void onInit() async {

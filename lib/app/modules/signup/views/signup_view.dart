@@ -75,60 +75,9 @@ class SignupView extends GetView<SignupController> {
             const SizedBox(
               height: 15,
             ),
-            // Text(
-            //   "Or login with",
-            //   style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-            //         color: darkGreyColor,
-            //       ),
-            // ),
-            // const SizedBox(
-            //   height: 15,
-            // ),
-            // SecondaryBtn(
-            //     icon: "assets/icon/google.png",
-            //     text: "Continue with Google",
-            //     isActive: true,
-            //     onPress: () {
-            //       controller.signInWithGoogle();
-            //     },
-            //     isLoading: false,
-            //     height: 54,
-            //     width: width),
             const SizedBox(
               height: 15,
             ),
-            // RichText(
-            //   textAlign: TextAlign.center,
-            //   text: TextSpan(
-            //       text: "joining our Apps means you agree with our",
-            //       style: Theme.of(context).textTheme.bodySmall!.copyWith(
-            //             color: greyColor,
-            //           ),
-            //       children: [
-            //         TextSpan(
-            //             text: " Terms of Service",
-            //             style: TextStyle(color: primaryColor),
-            //             recognizer: TapGestureRecognizer()
-            //               ..onTap = () {
-            //                 Get.toNamed(Routes.HTMLCONTENT, arguments: {
-            //                   'title': 'Terms & Conditions',
-            //                   'content': AppConst.termsOfService
-            //                 });
-            //               }),
-            //         const TextSpan(
-            //             text: " and", style: TextStyle(color: greyColor)),
-            //         TextSpan(
-            //             text: " Privacy Policy",
-            //             recognizer: TapGestureRecognizer()
-            //               ..onTap = () {
-            //                 Get.toNamed(Routes.HTMLCONTENT, arguments: {
-            //                   'title': 'Privacy Policy',
-            //                   'content': AppConst.privacyPolicy
-            //                 });
-            //               },
-            //             style: const TextStyle(color: primaryColor)),
-            //       ]),
-            // )
             RichText(
               textAlign: TextAlign.center,
               text: TextSpan(
