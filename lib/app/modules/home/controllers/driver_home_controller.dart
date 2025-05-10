@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -61,6 +62,7 @@ class DriverHomeController extends GetxController
     loadData();
     getServices();
     getBanglaAddress(23.7820, 90.4231);
+    print("${globalController.user.userId}");
     myvehicleController.fetchVehicles();
   }
 
@@ -323,7 +325,7 @@ class DriverHomeController extends GetxController
     try {
       final GlobalController globalController = Get.find<GlobalController>();
       // adminComission from service Vehicle
-
+      String? fcmToken = await FirebaseMessaging.instance.getToken();
       double totalFare = double.tryParse(priceControllers[index].text) ?? 0;
       double adminCommissionNeed =
           (globalController.settings.commission! / 100) * totalFare;
@@ -414,6 +416,7 @@ class DriverHomeController extends GetxController
               },
               body: jsonEncode({
                 //  "status": "running",
+                "fcmToken": fcmToken,
                 "rideRequestId": rideRequests[index].id,
                 "riderId": globalController.user.userId,
                 "bidAmount": double.parse(priceControllers[index].text),
@@ -425,7 +428,7 @@ class DriverHomeController extends GetxController
                     "${selectedVehicle.value!.vehicleTypeName} ${selectedVehicle.value!.vehicleDetails.number}",
                 "vehicleNumber": selectedVehicle.value!.vehicleDetails.number,
                 "number": globalController.user.phoneNumber,
-                "fcmToken": globalController.fcmToken,
+
                 "adminCommissionRate": globalController.settings.commission,
                 "serviceCharge": globalController.settings.serviceCharge,
               }));
