@@ -79,7 +79,7 @@ const Map<String, String> bnBD = {
   "Destination": "গন্তব্য",
   "Pickup point": "পিকআপ পয়েন্ট",
   "Select the payment method": "পেমেন্ট পদ্ধতি নির্বাচন করুন",
-  "Enter the transaction ID": "লেনদেনের আইডি লিখুন",
+  "Enter the transaction ID": "লেনদেনের নাম্বার লিখুন",
   "Cash": "ক্যাশ",
   'pay_with': '৳@amount @method করুন',
   'pay_simple': 'Pay \$@amount',
@@ -122,4 +122,13 @@ const Map<String, String> bnBD = {
   "Topup Now": "টপআপ করুন",
   "Payment": "পেমেন্ট",
   "Add Vehicle": "যানবাহন যোগ করুন",
+  "Tokhon partner Wallet": "তখন পার্টনার ওয়ালেট",
+  "Transaction History": "লেনদেনের ইতিহাস",
+  "No transactions found": "কোন লেনদেন পাওয়া যায়নি",
+  "wallet_top_up_message":
+      "আপনার ওয়ালেট রিচার্জ করতে নিচের একাউন্টে ৳@amount পরিশোধ করুন",
+  "Bkash": "বিকাশ",
+  "Nagad": "নগদ",
+  "Bkash/Nagad:": "বিকাশ/নগদ",
+  "Manual Payment": "ম্যানুয়াল পেমেন্ট"
 };

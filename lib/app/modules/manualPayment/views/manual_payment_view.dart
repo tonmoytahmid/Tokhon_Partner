@@ -14,7 +14,7 @@ class ManualPaymentView extends GetView<ManualPaymentController> {
     var amount = Get.arguments['amount'];
     return Scaffold(
         appBar: AppBar(
-          title: const Text('Manual Payment'),
+          title: Text('Manual Payment'.tr),
           centerTitle: true,
           titleTextStyle: Theme.of(context).textTheme.titleMedium,
         ),
@@ -28,7 +28,9 @@ class ManualPaymentView extends GetView<ManualPaymentController> {
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: Text(
-                  "Please make the payment of ৳$amount the following account below to top up your wallet",
+                  "wallet_top_up_message".trParams({
+                    "amount": amount.toString(),
+                  }),
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
@@ -36,46 +38,18 @@ class ManualPaymentView extends GetView<ManualPaymentController> {
                 ),
               ),
               // bank account / zazz Cash Number/ Easy Paysa. user will select method, enter the transaction id & then submit.
-              const Padding(
+              Padding(
                 padding: EdgeInsets.all(8.0),
                 child: Text(
-                  'Bkash/Nagad: 01710453236',
+                  // 'Bkash/Nagad: 01710453236',
+                  'Bkash/Nagad:'.tr,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
               ),
-              // const Padding(
-              //   padding: EdgeInsets.all(8.0),
-              //   child: Text(
-              //     'Bank Account: 1234567890',
-              //     style: TextStyle(
-              //       fontSize: 16,
-              //       fontWeight: FontWeight.w500,
-              //     ),
-              //   ),
-              // ),
-              // const Padding(
-              //   padding: EdgeInsets.all(8.0),
-              //   child: Text(
-              //     'Zazz Cash Number: 1234567890',
-              //     style: TextStyle(
-              //       fontSize: 16,
-              //       fontWeight: FontWeight.w500,
-              //     ),
-              //   ),
-              // ),
-              // const Padding(
-              //   padding: EdgeInsets.all(8.0),
-              //   child: Text(
-              //     'Easy Paisa: 1234567890',
-              //     style: TextStyle(
-              //       fontSize: 16,
-              //       fontWeight: FontWeight.w500,
-              //     ),
-              //   ),
-              // ),
+
               const SizedBox(
                 height: 20,
               ),
@@ -101,7 +75,7 @@ class ManualPaymentView extends GetView<ManualPaymentController> {
                     ),
                   ),
                   hintText: "Select the payment method".tr,
-                  items: <String>["Bkash", "Nagad"].map((String value) {
+                  items: <String>["Bkash".tr, "Nagad".tr].map((String value) {
                     return value;
                   }).toList(),
                   onChanged: (String? value) {
@@ -122,8 +96,8 @@ class ManualPaymentView extends GetView<ManualPaymentController> {
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: TextField(
-                  decoration: const InputDecoration(
-                    hintText: 'Enter the transaction ID',
+                  decoration: InputDecoration(
+                    hintText: 'Enter the transaction ID'.tr,
                   ),
                   onChanged: (value) {
                     controller.transactionId.value = value;
@@ -134,7 +108,7 @@ class ManualPaymentView extends GetView<ManualPaymentController> {
                 height: 20,
               ),
               Obx(() => PrimaryBtn(
-                    text: "Submit",
+                    text: "Submit".tr,
                     isActive: true,
                     onPress: () {
                       controller.topUpRequest();

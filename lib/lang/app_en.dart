@@ -22,5 +22,7 @@ const Map<String, String> enUS = {
   "thanks_ride_finishing_message": "@name, Thanks for your Ride",
   "tk_amount": "TK @amount",
   "pay_admin_charge":
-      "You have to pay admin charge ৳@amount in advance from your wallet."
+      "You have to pay admin charge ৳@amount in advance from your wallet.",
+  "wallet_top_up_message":
+      "Please make the payment of ৳@amount to the following account below to top up your wallet"
 };

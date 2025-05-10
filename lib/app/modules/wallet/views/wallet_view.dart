@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ridedriver/app/Theme/colors.dart';
 import 'package:ridedriver/app/widgets/back_app_bar.dart';
+import 'package:ridedriver/utils.dart';
 
 import '../../../routes/app_pages.dart';
 import '../controllers/wallet_controller.dart';
@@ -26,7 +27,7 @@ class WalletView extends GetView<WalletController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const BackAppBar(title: "Wallet"),
+                  BackAppBar(title: "Wallet".tr),
                   _buildTopUpAmountCard(),
                   const SizedBox(height: 16),
                   _buildTransactionHistory(context: context),
@@ -58,8 +59,8 @@ class WalletView extends GetView<WalletController> {
                       fontSize: 32, fontWeight: FontWeight.bold),
                 )),
             const SizedBox(height: 8),
-            const Text(
-              'Tokhon partner Wallet',
+            Text(
+              'Tokhon partner Wallet'.tr,
               style: TextStyle(fontSize: 16, color: greyColor),
             ),
           ],
@@ -76,7 +77,7 @@ class WalletView extends GetView<WalletController> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text('Transaction History',
+            Text('Transaction History'.tr,
                 style: TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(height: 16),
             Obx(() {
@@ -86,22 +87,34 @@ class WalletView extends GetView<WalletController> {
                 );
               }
               if (controller.transactions.isEmpty) {
-                return const Text('No transactions found');
+                return Text('No transactions found'.tr);
               }
+              return FutureBuilder<List<Map<String, String>>>(
+                future:
+                    Utils().translateAllTransactions(controller.transactions),
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return const Center(child: CircularProgressIndicator());
+                  } else if (!snapshot.hasData) {
+                    return const Center(child: Text('Something went wrong'));
+                  }
 
-              return ListView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: controller.transactions.length,
-                itemBuilder: (context, index) {
-                  var transaction = controller.transactions[index];
-                  return _buildTransactionTile(
-                    icon: Icons.add_circle_outline,
-                    title: transaction.description,
-                    date: transaction.createdAt.toLocal().toString(),
-                    amount: '৳${transaction.amount}',
-                    paymentMethod: transaction.paymentMethod,
-                    context: context,
+                  final translatedList = snapshot.data!;
+
+                  return ListView.builder(
+                    shrinkWrap: true,
+                    itemCount: translatedList.length,
+                    itemBuilder: (context, index) {
+                      final data = translatedList[index];
+                      return _buildTransactionTile(
+                        icon: Icons.add_circle_outline,
+                        title: data['title']!,
+                        date: data['date']!,
+                        amount: data['amount']!,
+                        paymentMethod: data['paymentMethod']!,
+                        context: context,
+                      );
+                    },
                   );
                 },
               );
