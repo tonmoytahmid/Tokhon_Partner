@@ -6,6 +6,7 @@ import 'package:ridedriver/app/Theme/colors.dart';
 import 'package:ridedriver/app/widgets/back_app_bar.dart';
 import 'package:ridedriver/app/widgets/custom_text_field.dart';
 import 'package:ridedriver/app/widgets/primary_btn.dart';
+import 'package:ridedriver/const/const.dart';
 import '../../../model/normal_ride_request_model.dart';
 
 import '../../rideDetails/views/widgets/destination_info.dart';
@@ -76,7 +77,7 @@ class FinishrideView extends GetView<FinishrideController> {
             height: 20,
           ),
           DriverProfile(
-            image: rideInfo.userPic,
+            image: rideInfo.userPic ?? AppConst.profilePic,
             id: rideInfo.userId,
             name: rideInfo.userName!,
             rating: rideInfo.userRating!,

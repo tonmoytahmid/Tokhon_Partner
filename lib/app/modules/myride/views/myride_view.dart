@@ -73,7 +73,8 @@ class MyrideView extends GetView<MyrideController> {
                               ? controller.ongoingRides[index]
                               : controller.historyRides[index];
 
-                          if (ride is NormalRideRequest) {
+                          if (ride is NormalRideRequest &&
+                              ride.passenger != null) {
                             // normal ride for driver
                             return MyRideTile(
                               onTap: () {
@@ -85,7 +86,8 @@ class MyrideView extends GetView<MyrideController> {
                                       arguments: ride);
                                 }
                               },
-                              driverImageUrl: ride.passenger!.profilePicture!,
+                              driverImageUrl: ride.passenger?.profilePicture ??
+                                  AppConst.profilePic,
                               driverName: ride.passenger!.name!,
                               driverRating: ride.passenger!.rating ?? 0,
                               pickupIcon: Icons.my_location_outlined,

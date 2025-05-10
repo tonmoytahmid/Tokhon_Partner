@@ -16,6 +16,7 @@ class RideInfoBottom extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<ViewrideController>();
+
     return Container(
       width: Get.width,
       decoration: const BoxDecoration(
@@ -54,9 +55,19 @@ class RideInfoBottom extends StatelessWidget {
                     ? const Icon(Icons.person)
                     : Image.network(
                         controller.isDriverView
-                            ? controller.rideDetails.userPic ??
-                                AppConst.profilePic
-                            : controller.rideDetails.driverPic ?? "",
+                            ? (controller.rideDetails.userPic?.isNotEmpty ==
+                                    true
+                                ? controller.rideDetails.userPic!
+                                : AppConst.profilePic)
+                            : (controller.rideDetails.driverPic?.isNotEmpty ==
+                                    true
+                                ? controller.rideDetails.driverPic!
+                                : AppConst.profilePic),
+                        // controller.isDriverView
+                        //     ? controller.rideDetails.userPic ??
+                        //         AppConst.profilePic
+                        //     : controller.rideDetails.driverPic ??
+                        //         AppConst.profilePic,
                         height: 50,
                         width: 50,
                         fit: BoxFit.fill,

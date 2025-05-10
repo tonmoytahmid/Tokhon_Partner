@@ -413,10 +413,12 @@ class DriverHomeController extends GetxController
                     "Bearer ${Get.find<GlobalController>().jwtToken}",
               },
               body: jsonEncode({
+                //  "status": "running",
                 "rideRequestId": rideRequests[index].id,
                 "riderId": globalController.user.userId,
                 "bidAmount": double.parse(priceControllers[index].text),
-                "profilePic": globalController.user.profilePicture,
+                "profilePic":
+                    globalController.user.profilePicture ?? AppConst.profilePic,
                 "rating": globalController.user.rating,
                 "name": globalController.user.name,
                 "vehicle":
@@ -437,7 +439,6 @@ class DriverHomeController extends GetxController
         onSkip();
       }
     } catch (e) {
-      print(e.toString());
       Get.snackbar("Failed", "Failed to add bid");
       onSkip();
     }
@@ -514,6 +515,8 @@ class DriverHomeController extends GetxController
         debugPrint('New ride request: $data');
         NormalRideRequest ride = NormalRideRequest.fromJson(data);
         rideRequests.add(ride);
+        priceControllers
+            .add(TextEditingController(text: ride.fare?.toString() ?? ''));
         log("dateTime rquired? ${rideRequests[0].extraDetails!["dateTimeRequired"]}");
         if (loadingStatus.value.contains('Finding')) {
           isBottomLoading(false);
@@ -667,7 +670,7 @@ class DriverHomeController extends GetxController
 
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);
-      print(data['place']['address_bn']);
+
       return data['place']['address_bn']; // This will be in Bangla
     } else {
       return null;

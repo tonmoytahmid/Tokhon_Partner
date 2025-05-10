@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ridedriver/app/Theme/colors.dart';
+import 'package:ridedriver/const/const.dart';
 
 class DriverProfile extends StatelessWidget {
   const DriverProfile(
@@ -52,9 +53,9 @@ class DriverProfile extends StatelessWidget {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(100),
-                child: image != null
+                child: image != null && image != ""
                     ? Image.network(
-                        image ?? "",
+                        image ?? AppConst.profilePic,
                         fit: BoxFit.fill,
                         height: 40,
                         width: 40,
