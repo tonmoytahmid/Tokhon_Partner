@@ -249,7 +249,7 @@ class ViewrideController extends GetxController {
         ),
       );
 
-      if (otp == null || otp.isEmpty || otp.length < 4) {
+      if (otp!.isEmpty || otp.length < 4) {
         EasyLoading.showError("OTP is required to complete the ride");
         isLoading(false);
         return;

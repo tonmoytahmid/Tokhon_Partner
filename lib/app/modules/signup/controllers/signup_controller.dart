@@ -95,7 +95,7 @@ class SignupController extends GetxController {
 
         globalController.setJwtToken(data["token"]);
         UserModel user = UserModel.fromJson(data["user"]);
-        Get.toNamed(Routes.EDITPROFILE,
+        Get.toNamed(Routes.HOME,
             arguments: {"user": user, "authenticateBy": "email"});
       } else {
         Get.snackbar(

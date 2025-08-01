@@ -70,7 +70,7 @@ class EditprofileView extends GetView<EditprofileController> {
                 height: 36,
               ),
               CustomTextField(
-                text: "Name",
+                text: "Name".tr,
                 textController: controller.nameController,
                 validator: (value) {
                   if (value!.isEmpty) {
@@ -151,7 +151,7 @@ class EditprofileView extends GetView<EditprofileController> {
                 onChanged: (String? newValue) {
                   controller.selectedGender = newValue;
                 },
-                items: <String>['Male', 'Female']
+                items: <String>['Male', 'Female', 'Customer']
                     .map<DropdownMenuItem<String>>((String value) {
                   return DropdownMenuItem<String>(
                     value: value,

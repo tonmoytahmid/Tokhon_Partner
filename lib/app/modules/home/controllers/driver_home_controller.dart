@@ -56,13 +56,15 @@ class DriverHomeController extends GetxController
       Get.put(SocketServiceController());
   Timer? locationUpdateTimer;
 
+  var selectedCategory = 0.obs;
+  var selectedSearchDate = Rxn<DateTime>(); // nullable observable
+
   @override
   void onInit() {
     super.onInit();
     loadData();
     getServices();
     getBanglaAddress(23.7820, 90.4231);
-    print("${globalController.user.userId}");
     myvehicleController.fetchVehicles();
   }
 
@@ -116,191 +118,246 @@ class DriverHomeController extends GetxController
 
   void toggleStatus() {
     if (!isOnline.value) {
-      Get.bottomSheet(Container(
-        padding: const EdgeInsets.all(16),
-        height: 310,
-        decoration: const BoxDecoration(
-          color: whiteColor,
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(20),
-            topRight: Radius.circular(20),
+      // Get verified vehicles
+      List<DriverVehicle> verifiedVehicles = myvehicleController.vehicles
+          .where((vehicle) => vehicle.status == "verified")
+          .toList();
+
+      if (verifiedVehicles.length == 1) {
+        final onlyVehicle = verifiedVehicles.first;
+        selectedVehicle.value = onlyVehicle;
+
+        // Filter eligible services
+        var eligibleServices = services.where((service) {
+          return service.vehicles?.any(
+                (v) => v.vehicleTypeId == onlyVehicle.vehicleTypeId,
+              ) ??
+              false;
+        }).toList();
+
+        filteredServices.value = eligibleServices;
+
+        if (eligibleServices.isEmpty) {
+          Get.snackbar("Error", "No services available for this vehicle".tr);
+          return;
+        }
+
+        if (eligibleServices.length == 1) {
+          selectedService.value = eligibleServices.first;
+
+          // Store to Hive
+          box.put(HiveConst.selectedService, selectedService.value!.toJson());
+          box.put(HiveConst.selectedVehicle, selectedVehicle.value!.toJson());
+          box.put(HiveConst.isOnline, true);
+
+          debugPrint(
+              "Auto Go Online with ${selectedService.value!.name} & ${onlyVehicle.vehicleTypeName}");
+
+          if (selectedService.value!.type == "share-ride") {
+            Get.toNamed(Routes.SEARCH, arguments: {
+              "service": selectedService.value,
+              "driverVehicle": selectedVehicle.value,
+            });
+          } else {
+            isOnline.value = true;
+            locationUpdate();
+          }
+          return;
+        }
+      }
+
+      // Show bottom sheet for manual selection
+      Get.bottomSheet(
+        Container(
+          padding: const EdgeInsets.all(16),
+          height: 310,
+          decoration: const BoxDecoration(
+            color: whiteColor,
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(20),
+              topRight: Radius.circular(20),
+            ),
           ),
-        ),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text("Go Online".tr,
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-              const SizedBox(height: 16),
-              Text("Select a vehicle and service to go online".tr,
-                  style: TextStyle(fontSize: 16)),
-              const SizedBox(height: 16),
-              // Vehicle Selection
-              Obx(() {
-                RxList<DriverVehicle> myVehicles = myvehicleController.vehicles
-                    .where((vehicle) {
-                      return vehicle.status == "verified";
-                    })
-                    .toList()
-                    .obs;
-                if (myVehicles.isEmpty) {
-                  return SecondaryBtn(
-                    text: "Add Vehicle",
-                    isActive: true,
-                    onPress: () {
-                      Get.back();
-                      Get.toNamed(Routes.MYVEHICLE);
-                    },
-                    isLoading: false,
-                    height: 54,
-                    width: Get.width,
-                  );
-                } else {
-                  return Container(
-                    padding: const EdgeInsets.all(10),
-                    height: 50,
-                    decoration: BoxDecoration(
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text("Go Online".tr,
+                    style: const TextStyle(
+                        fontSize: 20, fontWeight: FontWeight.bold)),
+                const SizedBox(height: 16),
+                Text("Select a vehicle and service to go online".tr,
+                    style: const TextStyle(fontSize: 16)),
+                const SizedBox(height: 16),
+
+                // Vehicle Selection
+                Obx(() {
+                  RxList<DriverVehicle> myVehicles = myvehicleController
+                      .vehicles
+                      .where((vehicle) => vehicle.status == "verified")
+                      .toList()
+                      .obs;
+
+                  if (myVehicles.isEmpty) {
+                    return SecondaryBtn(
+                      text: "Add Vehicle",
+                      isActive: true,
+                      onPress: () {
+                        Get.back();
+                        Get.toNamed(Routes.MYVEHICLE);
+                      },
+                      isLoading: false,
+                      height: 54,
+                      width: Get.width,
+                    );
+                  } else {
+                    return Container(
+                      padding: const EdgeInsets.all(10),
+                      height: 50,
+                      decoration: BoxDecoration(
                         color: lightGreyColor,
-                        borderRadius: BorderRadius.circular(10)),
-                    child: DropdownButton<DriverVehicle>(
-                      borderRadius: BorderRadius.circular(10),
-                      underline: const SizedBox(),
-                      isExpanded: true,
-                      elevation: 0,
-                      value: selectedVehicle.value,
-                      hint: Text(
-                        "Select Vehicle".tr,
-                        style: TextStyle(
-                          fontWeight: FontWeight.normal,
-                          fontSize: 16,
-                        ),
+                        borderRadius: BorderRadius.circular(10),
                       ),
-                      items: myVehicles.map((DriverVehicle vehicle) {
-                        return DropdownMenuItem<DriverVehicle>(
-                          value: vehicle,
-                          child: Text(
-                              "${vehicle.vehicleTypeName}-${vehicle.vehicleDetails.number}"),
-                        );
-                      }).toList(),
-                      onChanged: (newVehicle) {
-                        selectedVehicle.value = newVehicle;
-                        log("Selected vehicle: ${newVehicle?.vehicleTypeName}  ${newVehicle?.vehicleTypeId}");
-                        // Filter services based on selected vehicle
-                        var eligibleServices = services.where((service) {
-                          return service.vehicles?.any((v) =>
-                                  v.vehicleTypeId ==
-                                  newVehicle?.vehicleTypeId) ??
-                              false;
-                        }).toList();
+                      child: DropdownButton<DriverVehicle>(
+                        borderRadius: BorderRadius.circular(10),
+                        underline: const SizedBox(),
+                        isExpanded: true,
+                        elevation: 0,
+                        value: selectedVehicle.value,
+                        hint: Text(
+                          "Select Vehicle".tr,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.normal,
+                            fontSize: 16,
+                          ),
+                        ),
+                        items: myVehicles.map((DriverVehicle vehicle) {
+                          return DropdownMenuItem<DriverVehicle>(
+                            value: vehicle,
+                            child: Text(
+                                "${vehicle.vehicleTypeName}-${vehicle.vehicleDetails.number}"),
+                          );
+                        }).toList(),
+                        onChanged: (newVehicle) {
+                          selectedVehicle.value = newVehicle;
+                          log("Selected vehicle: ${newVehicle?.vehicleTypeName}  ${newVehicle?.vehicleTypeId}");
 
-                        log("Eligible services: ${eligibleServices.length}");
+                          var eligibleServices = services.where((service) {
+                            return service.vehicles?.any((v) =>
+                                    v.vehicleTypeId ==
+                                    newVehicle?.vehicleTypeId) ??
+                                false;
+                          }).toList();
 
-                        if (eligibleServices.length == 1) {
-                          selectedService.value = eligibleServices.first;
-                          filteredServices.value = eligibleServices;
+                          log("Eligible services: ${eligibleServices.length}");
+
+                          if (eligibleServices.length == 1) {
+                            selectedService.value = eligibleServices.first;
+                            filteredServices.value = eligibleServices;
+                          } else {
+                            selectedService.value = null;
+                            filteredServices.value = eligibleServices;
+                          }
+                        },
+                      ),
+                    );
+                  }
+                }),
+
+                const SizedBox(height: 16),
+
+                // Service Selection
+                Obx(() {
+                  if (selectedVehicle.value == null) {
+                    return Container();
+                  }
+
+                  List<Service> availableServices =
+                      filteredServices.isNotEmpty ? filteredServices : services;
+
+                  if (availableServices.isEmpty) {
+                    return Text("No services available for this vehicle.".tr);
+                  } else {
+                    return Container(
+                      padding: const EdgeInsets.all(10),
+                      height: 50,
+                      decoration: BoxDecoration(
+                        color: lightGreyColor,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: DropdownButton<Service>(
+                        borderRadius: BorderRadius.circular(10),
+                        underline: const SizedBox(),
+                        isExpanded: true,
+                        elevation: 0,
+                        value: selectedService.value,
+                        hint: Text(
+                          "Which Service You want to Provide".tr,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.normal,
+                            fontSize: 16,
+                          ),
+                        ),
+                        items: availableServices
+                            .map<DropdownMenuItem<Service>>((Service service) {
+                          return DropdownMenuItem<Service>(
+                            value: service,
+                            child: Text(service.name),
+                          );
+                        }).toList(),
+                        onChanged: (Service? newService) {
+                          selectedService.value = newService;
+                        },
+                      ),
+                    );
+                  }
+                }),
+
+                const SizedBox(height: 16),
+
+                // Go Online Button
+                Obx(() => PrimaryBtn(
+                      text: selectedService.value != null
+                          ? selectedService.value!.type == "share-ride"
+                              ? "Add Ride".tr
+                              : "Go Online".tr
+                          : selectedVehicle.value != null
+                              ? "Select Service".tr
+                              : "Select Vehicle".tr,
+                      isActive: selectedService.value != null &&
+                          selectedVehicle.value != null,
+                      onPress: () {
+                        Get.back();
+                        debugPrint(
+                            "Go Online service = ${selectedService.value!.name} & vehicle = ${selectedVehicle.value!.vehicleTypeName}");
+
+                        box.put(HiveConst.selectedService,
+                            selectedService.value!.toJson());
+                        box.put(HiveConst.selectedVehicle,
+                            selectedVehicle.value!.toJson());
+                        box.put(HiveConst.isOnline, true);
+
+                        if (selectedService.value!.type == "share-ride") {
+                          Get.toNamed(Routes.SEARCH, arguments: {
+                            "service": selectedService.value,
+                            "driverVehicle": selectedVehicle.value,
+                          });
                         } else {
-                          selectedService.value = null;
-                          filteredServices.value = eligibleServices;
+                          isOnline.value = true;
+                          locationUpdate();
                         }
                       },
-                    ),
-                  );
-                }
-              }),
-              const SizedBox(height: 16),
-              // Service Selection
-              Obx(() {
-                if (selectedVehicle.value == null) {
-                  return Container();
-                }
-
-                List<Service> availableServices =
-                    filteredServices.isNotEmpty ? filteredServices : services;
-
-                if (availableServices.isEmpty) {
-                  return Text("No services available for this vehicle.".tr);
-                } else {
-                  // If services are available, display a dropdown for selecting a service
-                  return Container(
-                    padding: const EdgeInsets.all(10),
-                    height: 50,
-                    decoration: BoxDecoration(
-                      color: lightGreyColor,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: DropdownButton<Service>(
-                      borderRadius: BorderRadius.circular(10),
-                      underline: const SizedBox(),
-                      isExpanded: true,
-                      elevation: 0,
-                      value: selectedService.value,
-                      hint: Text(
-                        "Which Service You want to Provide".tr,
-                        style: TextStyle(
-                          fontWeight: FontWeight.normal,
-                          fontSize: 16,
-                        ),
-                      ),
-                      items: availableServices
-                          .map<DropdownMenuItem<Service>>((Service service) {
-                        return DropdownMenuItem<Service>(
-                          value: service,
-                          child: Text(service.name),
-                        );
-                      }).toList(), // Ensure this is of type List<DropdownMenuItem<Service>>
-                      onChanged: (Service? newService) {
-                        selectedService.value = newService;
-                      },
-                    ),
-                  );
-                }
-              }),
-
-              const SizedBox(height: 16),
-
-              // Go Online Button
-              Obx(() => PrimaryBtn(
-                    text: selectedService.value != null
-                        ? selectedService.value!.type == "share-ride"
-                            ? "Add Ride".tr
-                            : "Go Online".tr
-                        : selectedVehicle.value != null
-                            ? "Select Service".tr
-                            : "Select Vehicle".tr,
-                    isActive: selectedService.value != null &&
-                        selectedVehicle.value != null,
-                    onPress: () {
-                      Get.back();
-                      debugPrint(
-                          "Go Online service = ${selectedService.value!.name} & vehicle = ${selectedVehicle.value!.vehicleTypeName}");
-
-                      //store data in hive
-                      box.put(HiveConst.selectedService,
-                          selectedService.value!.toJson());
-                      box.put(HiveConst.selectedVehicle,
-                          selectedVehicle.value!.toJson());
-                      box.put(HiveConst.isOnline, true);
-
-                      if (selectedService.value!.type == "share-ride") {
-                        Get.toNamed(Routes.SEARCH, arguments: {
-                          "service": selectedService.value,
-                          "driverVehicle": selectedVehicle.value,
-                        });
-                      } else {
-                        isOnline.value = !isOnline.value;
-                        locationUpdate();
-                      }
-                    },
-                    isLoading: false,
-                    height: 54,
-                    width: Get.width,
-                  )),
-            ],
+                      isLoading: false,
+                      height: 54,
+                      width: Get.width,
+                    )),
+              ],
+            ),
           ),
         ),
-      ));
+      );
     } else {
+      // Go Offline
       isOnline.value = false;
       clearRideRequests();
       selectedVehicle.value = null;
@@ -310,6 +367,203 @@ class DriverHomeController extends GetxController
       box.put(HiveConst.selectedVehicle, null);
     }
   }
+
+  // void toggleStatus() {
+  //   if (!isOnline.value) {
+  //     Get.bottomSheet(Container(
+  //       padding: const EdgeInsets.all(16),
+  //       height: 310,
+  //       decoration: const BoxDecoration(
+  //         color: whiteColor,
+  //         borderRadius: BorderRadius.only(
+  //           topLeft: Radius.circular(20),
+  //           topRight: Radius.circular(20),
+  //         ),
+  //       ),
+  //       child: SingleChildScrollView(
+  //         child: Column(
+  //           crossAxisAlignment: CrossAxisAlignment.start,
+  //           children: [
+  //             Text("Go Online".tr,
+  //                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+  //             const SizedBox(height: 16),
+  //             Text("Select a vehicle and service to go online".tr,
+  //                 style: TextStyle(fontSize: 16)),
+  //             const SizedBox(height: 16),
+  //             // Vehicle Selection
+  //             Obx(() {
+  //               RxList<DriverVehicle> myVehicles = myvehicleController.vehicles
+  //                   .where((vehicle) {
+  //                     return vehicle.status == "verified";
+  //                   })
+  //                   .toList()
+  //                   .obs;
+  //               if (myVehicles.isEmpty) {
+  //                 return SecondaryBtn(
+  //                   text: "Add Vehicle",
+  //                   isActive: true,
+  //                   onPress: () {
+  //                     Get.back();
+  //                     Get.toNamed(Routes.MYVEHICLE);
+  //                   },
+  //                   isLoading: false,
+  //                   height: 54,
+  //                   width: Get.width,
+  //                 );
+  //               } else {
+  //                 return Container(
+  //                   padding: const EdgeInsets.all(10),
+  //                   height: 50,
+  //                   decoration: BoxDecoration(
+  //                       color: lightGreyColor,
+  //                       borderRadius: BorderRadius.circular(10)),
+  //                   child: DropdownButton<DriverVehicle>(
+  //                     borderRadius: BorderRadius.circular(10),
+  //                     underline: const SizedBox(),
+  //                     isExpanded: true,
+  //                     elevation: 0,
+  //                     value: selectedVehicle.value,
+  //                     hint: Text(
+  //                       "Select Vehicle".tr,
+  //                       style: TextStyle(
+  //                         fontWeight: FontWeight.normal,
+  //                         fontSize: 16,
+  //                       ),
+  //                     ),
+  //                     items: myVehicles.map((DriverVehicle vehicle) {
+  //                       return DropdownMenuItem<DriverVehicle>(
+  //                         value: vehicle,
+  //                         child: Text(
+  //                             "${vehicle.vehicleTypeName}-${vehicle.vehicleDetails.number}"),
+  //                       );
+  //                     }).toList(),
+  //                     onChanged: (newVehicle) {
+  //                       selectedVehicle.value = newVehicle;
+  //                       log("Selected vehicle: ${newVehicle?.vehicleTypeName}  ${newVehicle?.vehicleTypeId}");
+  //                       // Filter services based on selected vehicle
+  //                       var eligibleServices = services.where((service) {
+  //                         return service.vehicles?.any((v) =>
+  //                                 v.vehicleTypeId ==
+  //                                 newVehicle?.vehicleTypeId) ??
+  //                             false;
+  //                       }).toList();
+
+  //                       log("Eligible services: ${eligibleServices.length}");
+
+  //                       if (eligibleServices.length == 1) {
+  //                         selectedService.value = eligibleServices.first;
+  //                         filteredServices.value = eligibleServices;
+  //                       } else {
+  //                         selectedService.value = null;
+  //                         filteredServices.value = eligibleServices;
+  //                       }
+  //                     },
+  //                   ),
+  //                 );
+  //               }
+  //             }),
+  //             const SizedBox(height: 16),
+  //             // Service Selection
+  //             Obx(() {
+  //               if (selectedVehicle.value == null) {
+  //                 return Container();
+  //               }
+
+  //               List<Service> availableServices =
+  //                   filteredServices.isNotEmpty ? filteredServices : services;
+
+  //               if (availableServices.isEmpty) {
+  //                 return Text("No services available for this vehicle.".tr);
+  //               } else {
+  //                 // If services are available, display a dropdown for selecting a service
+  //                 return Container(
+  //                   padding: const EdgeInsets.all(10),
+  //                   height: 50,
+  //                   decoration: BoxDecoration(
+  //                     color: lightGreyColor,
+  //                     borderRadius: BorderRadius.circular(10),
+  //                   ),
+  //                   child: DropdownButton<Service>(
+  //                     borderRadius: BorderRadius.circular(10),
+  //                     underline: const SizedBox(),
+  //                     isExpanded: true,
+  //                     elevation: 0,
+  //                     value: selectedService.value,
+  //                     hint: Text(
+  //                       "Which Service You want to Provide".tr,
+  //                       style: TextStyle(
+  //                         fontWeight: FontWeight.normal,
+  //                         fontSize: 16,
+  //                       ),
+  //                     ),
+  //                     items: availableServices
+  //                         .map<DropdownMenuItem<Service>>((Service service) {
+  //                       return DropdownMenuItem<Service>(
+  //                         value: service,
+  //                         child: Text(service.name),
+  //                       );
+  //                     }).toList(), // Ensure this is of type List<DropdownMenuItem<Service>>
+  //                     onChanged: (Service? newService) {
+  //                       selectedService.value = newService;
+  //                     },
+  //                   ),
+  //                 );
+  //               }
+  //             }),
+
+  //             const SizedBox(height: 16),
+
+  //             // Go Online Button
+  //             Obx(() => PrimaryBtn(
+  //                   text: selectedService.value != null
+  //                       ? selectedService.value!.type == "share-ride"
+  //                           ? "Add Ride".tr
+  //                           : "Go Online".tr
+  //                       : selectedVehicle.value != null
+  //                           ? "Select Service".tr
+  //                           : "Select Vehicle".tr,
+  //                   isActive: selectedService.value != null &&
+  //                       selectedVehicle.value != null,
+  //                   onPress: () {
+  //                     Get.back();
+  //                     debugPrint(
+  //                         "Go Online service = ${selectedService.value!.name} & vehicle = ${selectedVehicle.value!.vehicleTypeName}");
+
+  //                     //store data in hive
+  //                     box.put(HiveConst.selectedService,
+  //                         selectedService.value!.toJson());
+  //                     box.put(HiveConst.selectedVehicle,
+  //                         selectedVehicle.value!.toJson());
+  //                     box.put(HiveConst.isOnline, true);
+
+  //                     if (selectedService.value!.type == "share-ride") {
+  //                       Get.toNamed(Routes.SEARCH, arguments: {
+  //                         "service": selectedService.value,
+  //                         "driverVehicle": selectedVehicle.value,
+  //                       });
+  //                     } else {
+  //                       isOnline.value = !isOnline.value;
+  //                       locationUpdate();
+  //                     }
+  //                   },
+  //                   isLoading: false,
+  //                   height: 54,
+  //                   width: Get.width,
+  //                 )),
+  //           ],
+  //         ),
+  //       ),
+  //     ));
+  //   } else {
+  //     isOnline.value = false;
+  //     clearRideRequests();
+  //     selectedVehicle.value = null;
+  //     selectedService.value = null;
+  //     box.put(HiveConst.isOnline, null);
+  //     box.put(HiveConst.selectedService, null);
+  //     box.put(HiveConst.selectedVehicle, null);
+  //   }
+  // }
 
   void onSkip() {
     isBottomLoading(true);
@@ -436,6 +690,8 @@ class DriverHomeController extends GetxController
       if (response.statusCode == 200) {
         loadingStatus.value = "Added bid. waiting for response".tr;
         listenUpdate(rideRequests[index].id!);
+
+        //       await Future.delayed( Duration(seconds: 2)); // short pause
       } else if (response.statusCode == 500) {
         var jsonbody = jsonDecode(response.body);
         Get.snackbar(jsonbody["message"], jsonbody["error"]);

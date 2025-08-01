@@ -9,7 +9,6 @@ import 'package:ridedriver/app/global_controller.dart';
 import '../../../../const/api_const.dart';
 import 'package:http/http.dart' as http;
 
-import '../../../routes/app_pages.dart';
 
 class ManualPaymentController extends GetxController {
   var amount = Get.arguments['amount'];
@@ -45,12 +44,8 @@ class ManualPaymentController extends GetxController {
         EasyLoading.showSuccess('Wallet topUp request send successfully');
         String? navigateTo = Get.arguments['navigateTo'];
         debugPrint("navigateTo : $navigateTo");
-        if (navigateTo != null) {
-          Get.back();
-        } else {
-          Get.offAllNamed(Routes.HOME);
-        }
-      } else {
+        Get.back();
+            } else {
         log("Failed to top up wallet: ${response.body} . status code: ${response.statusCode}");
         EasyLoading.showError('Failed to top up wallet');
       }

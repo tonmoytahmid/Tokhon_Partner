@@ -44,8 +44,6 @@ void main() async {
   setupFirebaseMessaging();
   await Hive.initFlutter();
   await Hive.openBox("driver");
-  // Ideal time to initialize
-  // await FirebaseAuth.instance.useAuthEmulator('localhost', 9099);
   Get.put(GlobalController(), permanent: true);
   runApp(MainApp(
     saveedLocale: _getLocaleFromString(savedLocale),
@@ -94,9 +92,7 @@ void setupFirebaseMessaging() {
   });
 
   // Handle notification taps
-  FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-    //  Navigate to a specific screen or handle the click
-  });
+  FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {});
 }
 
 Locale _getLocaleFromString(String locale) {

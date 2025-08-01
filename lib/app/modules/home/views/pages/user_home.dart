@@ -228,12 +228,10 @@ class UserHomePage extends StatelessWidget {
               DateTime? dateTime =
                   await showOmniDateTimePicker(context: context);
 
-              if (dateTime != null) {
-                // Store the selected DateTime for further use
-                controller.selectedDateTime = dateTime;
-                controller.dateController.text =
-                    "${dateTime.day}/${dateTime.month}/${dateTime.year} ${dateTime.hour}:${dateTime.minute}";
-              }
+              // Store the selected DateTime for further use
+              controller.selectedDateTime = dateTime;
+              controller.dateController.text =
+                  "${dateTime?.day}/${dateTime!.month}/${dateTime.year} ${dateTime.hour}:${dateTime.minute}";
             },
           ),
           Obx(() => Visibility(

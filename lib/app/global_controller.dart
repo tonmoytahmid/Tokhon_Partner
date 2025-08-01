@@ -15,7 +15,6 @@ import 'model/services_model.dart';
 class GlobalController extends GetxController {
   late SharedPreferences prefs;
   final box = Hive.box("driver");
-  // var isDriverMode = false.obs; // Observable variable
   RxList<DriverVehicle> myVehicles = <DriverVehicle>[].obs;
   Rx<DriverVehicle?> vehicle = Rx<DriverVehicle?>(null);
   RxList<Service> services = <Service>[].obs;
@@ -141,26 +140,16 @@ class GlobalController extends GetxController {
 
   // Load data from SharedPreferences
   void _loadPreferences() {
-    // Load JWT token
     jwtToken = prefs.getString('jwtToken') ?? "";
-    //  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoyLCJpYXQiOjE3MjQ0MjU1NjB9.RMr59lkWwxJH982JVpj9HVStznWufWtHNwHaRTqc2Aw";
-
-    // Load user data
     String? userData = prefs.getString('user');
-    if (userData != null) {
-      user = UserModel.fromJson(jsonDecode(userData));
-    }
+    user = UserModel.fromJson(jsonDecode(userData?? '{}'));
+      String? vehiclesData = prefs.getString('myVehicles');
+    List<dynamic> jsonData = jsonDecode(vehiclesData ?? '[]');
 
-    // Load vehicles
-    String? vehiclesData = prefs.getString('myVehicles');
-    if (vehiclesData != null) {
-      List<dynamic> jsonData = jsonDecode(vehiclesData);
-
-      myVehicles.value =
-          jsonData.map((json) => DriverVehicle.fromJson(json)).toList();
-    }
-
-    update(); // Notify listeners that data has been updated
+    myVehicles.value =
+        jsonData.map((json) => DriverVehicle.fromJson(json)).toList();
+  
+    update();
   }
 
   // Method to set and store user data

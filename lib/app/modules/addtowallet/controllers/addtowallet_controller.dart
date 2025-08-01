@@ -54,14 +54,9 @@ class AddToWalletController extends GetxController {
       //if navigate to is not null then we have to back to that screen
       //after payment for that we off this screen so that from manual payment when we get.back()
       //we can go back to the same page.
-      if (navigateTo != null) {
-        Get.offNamed(Routes.MANUAL_PAYMENT,
-            arguments: {"amount": topUpValue.value, "navigateTo": navigateTo});
-      } else {
-        Get.toNamed(Routes.MANUAL_PAYMENT,
-            arguments: {"amount": topUpValue.value, "navigateTo": null});
-      }
-      //   EasyLoading.show(status: 'loading...');
+      Get.offNamed(Routes.MANUAL_PAYMENT,
+          arguments: {"amount": topUpValue.value, "navigateTo": navigateTo});
+          //   EasyLoading.show(status: 'loading...');
       //   // Call the API to top up the wallet
       //   var response =
       //       await http.put(Uri.parse(ApiConst.baseUrl + ApiConst.walletBalance),

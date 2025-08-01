@@ -23,7 +23,7 @@ class BidResponseController extends GetxController {
   final GlobalController globalController = Get.find<GlobalController>();
   void listenBidRequest(int rideRequestId) {
     socketServiceController.socket.emit(
-        'joinRideRequest', rideRequestId); // Join the ride request channel
+        'joinRideRequest', rideRequestId); 
 
     socketServiceController.socket.on('newBid', (data) {
       try {

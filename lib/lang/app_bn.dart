@@ -36,7 +36,7 @@ const Map<String, String> bnBD = {
   "Home": "হোম",
   "Rides": "রাইডস",
   "Processing": "প্রক্রিয়াকরণ",
-  "History": "ইতিহাস",
+  "History": "সম্পন্ন",
   "Loading...": "লোডিং..",
   "View Bid": "বিড দেখুন",
   "Change Language": "ভাষা পরিবর্তন করুন",
@@ -54,7 +54,7 @@ const Map<String, String> bnBD = {
   "Please go online to start receiving requests":
       "ট্রিপ ধরতে অনুগ্রহ করে অনলাইনে যান",
   "Go Online": "অনলাইনে যান",
-  "bid_for_bdt": "৳@amount বিড নিশ্চিত করুন",
+  "bid_for_bdt": "৳@amount বিড নিশ্চিত",
   "Skip": "এড়িয়ে যান",
   "Select a vehicle and service to go online":
       "অনলাইনে যেতে যানবাহন নির্বাচন করুন",
@@ -68,12 +68,13 @@ const Map<String, String> bnBD = {
   "Running": "চলমান",
   "NID Back Side": "এনআইডি পিছনের দিক",
   "NID Front Side": "এনআইডি সামনের দিক",
-  "Male": "পুরুষ",
-  "Female": "মহিলা",
+  "Male": "ড্রাইভার",
+  "Female": "মালিক",
   "Upload nid photo": "এনআইডি ফটো আপলোড করুন",
-  "Continue": "কন্টিনিউ",
-  "Added bid. waiting for response":
-      "আপনার  বিডটি কাস্টমার এর কাছে পাঠানো হয়েছে ,দয়া করে অপেক্ষা করুন কাস্টমারের রিপ্লাই দেওয়া পর্যন্ত , অথবা পরবর্তিতে আপনার রাইড চলমান চেক করুন",
+  "Continue": "পরবর্তী",
+  "Added bid.": "কাস্টমার এক্টিভ করলে নাম্বার দেখতে রাইড এর উপরে চাপুন ",
+  "waiting for response":
+      "আপনার বিডটি পরবর্তীতে দেখতে রাইডসের চলমানে ক্লিক করুন",
   "bid accepted. waiting for payment..":
       "আপনার বিডটি গ্রহণ করা হয়েছে ,এখন পেমেন্টের জন্য অপেক্ষা করুন..",
   "Destination": "গন্তব্য",
@@ -108,7 +109,7 @@ const Map<String, String> bnBD = {
   "Driving Licence Image": "ড্রাইভিং লাইসেন্সের ছবি",
   "Vehicle Paper Image": "যানবাহন কাগজের ছবি",
   "Submit": "জমা দিন",
-  "Your Offer": "ভাড়া ইডিট করুন",
+  "Your Offer": "আপনার প্রস্তাবীত ভারা লিখুন :",
   "Write a review": "একটি রিভিউ লিখুন",
   "Share your experience": "আপনার অভিজ্ঞতা শেয়ার করুন",
   "thanks_ride_finishing_message": "@name, আপনার যাত্রার জন্য ধন্যবাদ",
@@ -129,6 +130,23 @@ const Map<String, String> bnBD = {
       "আপনার ওয়ালেট রিচার্জ করতে নিচের একাউন্টে ৳@amount পরিশোধ করুন",
   "Bkash": "বিকাশ",
   "Nagad": "নগদ",
-  "Bkash/Nagad:": "বিকাশ/নগদ",
-  "Manual Payment": "ম্যানুয়াল পেমেন্ট"
+  "Bkash/Nagad:": "বিকাশ/নগদ/পার্সোনাল: 01710453236",
+  "Manual Payment": "ম্যানুয়াল পেমেন্ট",
+  "Bid in": "বিড করুন",
+  "Close": "বাতিল করুন",
+  "Offer_form_Customer": "কাস্টমারের প্রস্তাবীত ভাড়া : ",
+  "Driver": "ড্রাইভার",
+  "Customer": "এজেন্সি",
+  "Owner": "ওনার",
+  "personal": "পার্সোনাল",
+  "Support": "যোগাযোগ",
+  "about_us_html":
+      "<h1>যোগাযোগ করুন</h1>\n<p>ফোন : 01710453236</p>\n<p>ইমেইল : info@tokhon.com</p>",
+  "Name": "নাম",
+  "New": "নতুন ট্রিপ",
+  "Today": "আজকের ট্রিপ",
+  "Tomorrow": "আগামীকালের ট্রিপ",
+  "Search": "সার্চ করুন",
+  "No rides scheduled for tomorrow.": "আগামীকালের কোনো ট্রিপ নেই।",
+  "Offer Price": "এখানে ভাড়া লিখুন"
 };

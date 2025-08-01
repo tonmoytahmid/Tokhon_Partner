@@ -60,16 +60,13 @@ class OtpverifyController extends GetxController {
           Get.offAllNamed(Routes.HOME);
         });
       } else {
-        Get.toNamed(Routes.EDITPROFILE,
+        Get.toNamed(Routes.ADDPROFILE,
             arguments: {"user": user, "authenticateBy": "phone"});
       }
     } else if (response.statusCode == 400) {
       Get.snackbar("Failed", jsonDecode(response.body)["message"]);
     }
-    // } catch (e) {
-    //   Get.snackbar("Failed", "Failed to verify OTP");
-    // }
+
     isLoading.value = false;
-    // otpPinFieldController.currentState!.clearOtp();
   }
 }

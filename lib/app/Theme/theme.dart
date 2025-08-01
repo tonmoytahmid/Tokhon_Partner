@@ -70,11 +70,9 @@ ThemeData lightThemeData(BuildContext context) {
       dataTextStyle:
           TextStyle(color: darkGreyColor), // Adjust the data text color
     ),
-    // Indicator color
-    indicatorColor: primaryColor,
     // Progress indicator theme
     progressIndicatorTheme: const ProgressIndicatorThemeData(
       color: darkGreyColor, // Adjust the progress indicator color
-    ),
+    ), tabBarTheme: TabBarThemeData(indicatorColor: primaryColor),
   );
 }

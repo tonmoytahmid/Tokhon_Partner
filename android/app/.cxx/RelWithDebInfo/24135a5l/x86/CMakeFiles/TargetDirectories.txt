@@ -1,0 +1,2 @@
+C:/Users/ABN TECHNOLOGY/Downloads/tokhon_partner/tokhon_partner/android/app/.cxx/RelWithDebInfo/24135a5l/x86/CMakeFiles/edit_cache.dir
+C:/Users/ABN TECHNOLOGY/Downloads/tokhon_partner/tokhon_partner/android/app/.cxx/RelWithDebInfo/24135a5l/x86/CMakeFiles/rebuild_cache.dir

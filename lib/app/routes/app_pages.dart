@@ -1,4 +1,6 @@
 import 'package:get/get.dart';
+import 'package:ridedriver/app/modules/addprofile/bindings/addprofile_bindings.dart';
+import 'package:ridedriver/app/modules/addprofile/views/addprofile_view.dart';
 
 import '../modules/addtowallet/bindings/addtowallet_binding.dart';
 import '../modules/addtowallet/views/addtowallet_view.dart';
@@ -182,6 +184,11 @@ class AppPages {
       name: _Paths.MANUAL_PAYMENT,
       page: () => const ManualPaymentView(),
       binding: ManualPaymentBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADDPROFILE,
+      page: () => const AddprofileView(),
+      binding: AddprofileBindings(),
     ),
   ];
 }

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:ridedriver/app/routes/app_pages.dart';
 
 import '../../../../const/api_const.dart';
 import '../../../global_controller.dart';
@@ -138,6 +139,8 @@ class AddvehicleController extends GetxController {
           DriverVehicle vehicle =
               DriverVehicle.fromJson(json.decode(response.body));
           Get.back(result: vehicle);
+          await Future.delayed(const Duration(seconds: 1));
+          Get.offAllNamed(Routes.HOME);
         } else {
           debugPrint(response.statusCode.toString());
           debugPrint("66666");

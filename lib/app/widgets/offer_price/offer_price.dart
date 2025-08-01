@@ -5,10 +5,14 @@ import 'package:ridedriver/app/modules/home/controllers/driver_home_controller.d
 
 class OfferPrice extends StatelessWidget {
   final int index;
-  OfferPrice({
-    super.key,
-    required this.index,
-  });
+  OfferPrice({super.key, required this.index}) {
+    // Clear the controller when the widget is created
+    final DriverHomeController c = Get.find<DriverHomeController>();
+    if (c.priceControllers[index].text.isNotEmpty) {
+      c.priceControllers[index].clear();
+    }
+  }
+
   final DriverHomeController driverHomeController =
       Get.find<DriverHomeController>();
 
@@ -17,23 +21,22 @@ class OfferPrice extends StatelessWidget {
     FocusNode node = FocusNode();
     var isEditing = false.obs;
 
-    return Column(
-      children: [
-        Text(
-          "Your Offer".tr,
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
-        const SizedBox(
-          height: 10,
-        ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const SizedBox(
-              width: 20,
-            ),
-            Text("৳", style: Theme.of(context).textTheme.titleLarge),
-            SizedBox(
+    return Container(
+      width: MediaQuery.of(context).size.width * 0.8,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        children: [
+          Text(
+            "Your Offer".tr,
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const SizedBox(width: 20),
+              Text("৳", style: Theme.of(context).textTheme.titleLarge),
+              SizedBox(
                 width: 120,
                 child: TextFormField(
                   keyboardType: TextInputType.number,
@@ -59,34 +62,133 @@ class OfferPrice extends StatelessWidget {
                     isEditing(true);
                   },
                   decoration: InputDecoration(
-                      fillColor: whiteColor,
-                      hintText: "Offer Price",
-                      hintStyle: Theme.of(context).textTheme.titleLarge,
-                      border: InputBorder.none,
-                      enabledBorder: InputBorder.none),
-                )),
-            const SizedBox(
-              width: 10,
-            ),
-            Obx(() => GestureDetector(
-                onTap: () {
-                  if (node.hasFocus) {
-                    node.unfocus();
-                    isEditing(false);
-                  } else {
-                    node.requestFocus();
-                    isEditing(true);
-                  }
-                },
-                child: Icon(isEditing.value
-                    ? Icons.done
-                    : Icons.mode_edit_outline_sharp))),
-          ],
-        ),
-      ],
+                    fillColor: whiteColor,
+                    hintText: "Offer Price".tr,
+                    hintStyle:
+                        TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Obx(() => GestureDetector(
+                    onTap: () {
+                      if (node.hasFocus) {
+                        node.unfocus();
+                        isEditing(false);
+                      } else {
+                        node.requestFocus();
+                        isEditing(true);
+                      }
+                    },
+                    child: Icon(
+                      isEditing.value
+                          ? Icons.done
+                          : Icons.mode_edit_outline_sharp,
+                    ),
+                  )),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
+
+// import 'package:flutter/material.dart';
+// import 'package:get/get.dart';
+// import 'package:ridedriver/app/Theme/colors.dart';
+// import 'package:ridedriver/app/modules/home/controllers/driver_home_controller.dart';
+
+// class OfferPrice extends StatelessWidget {
+//   final int index;
+//   OfferPrice({
+//     super.key,
+//     required this.index,
+//   });
+//   final DriverHomeController driverHomeController =
+//       Get.find<DriverHomeController>();
+
+//   @override
+//   Widget build(BuildContext context) {
+//     FocusNode node = FocusNode();
+//     var isEditing = false.obs;
+
+//     return Container(
+//       width: MediaQuery.of(context).size.width * 0.8,
+//     padding: const EdgeInsets.symmetric(horizontal: 16),
+//       child: Column(
+//         children: [
+//           Text(
+//             "Your Offer".tr,
+//             style: Theme.of(context).textTheme.bodyMedium,
+//           ),
+//           const SizedBox(
+//             height: 10,
+//           ),
+//           Row(
+//             mainAxisAlignment: MainAxisAlignment.center,
+//             children: [
+//               const SizedBox(
+//                 width: 20,
+//               ),
+//               Text("৳", style: Theme.of(context).textTheme.titleLarge),
+//               SizedBox(
+//                   width: 120,
+//                   child: TextFormField(
+//                     keyboardType: TextInputType.number,
+//                     focusNode: node,
+//                     controller: driverHomeController.priceControllers[index],
+//                     textAlign: TextAlign.center,
+//                     style: Theme.of(context).textTheme.titleLarge,
+//                     onChanged: (String text) {
+//                       final sanitizedValue =
+//                           text.replaceAll(RegExp(r'[^\d.]'), '');
+//                       if (sanitizedValue.isNotEmpty &&
+//                           double.tryParse(sanitizedValue) != null) {
+//                         driverHomeController.priceControllers[index].text =
+//                             sanitizedValue;
+//                         driverHomeController.priceControllers.refresh();
+//                       }
+//                     },
+//                     onEditingComplete: () {
+//                       isEditing(false);
+//                       node.unfocus();
+//                     },
+//                     onTap: () {
+//                       isEditing(true);
+//                     },
+//                     decoration: InputDecoration(
+//                         fillColor: whiteColor,
+//                         hintText: "Offer Price",
+//                         hintStyle: Theme.of(context).textTheme.titleLarge,
+//                         border: InputBorder.none,
+//                         enabledBorder: InputBorder.none),
+//                   )),
+//               const SizedBox(
+//                 width: 10,
+//               ),
+//               Obx(() => GestureDetector(
+//                   onTap: () {
+//                     if (node.hasFocus) {
+//                       node.unfocus();
+//                       isEditing(false);
+//                     } else {
+//                       node.requestFocus();
+//                       isEditing(true);
+//                     }
+//                   },
+//                   child: Icon(isEditing.value
+//                       ? Icons.done
+//                       : Icons.mode_edit_outline_sharp))),
+//             ],
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }
 // import 'package:flutter/material.dart';
 // import 'package:get/get.dart';
 

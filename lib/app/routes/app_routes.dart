@@ -32,6 +32,7 @@ abstract class Routes {
   static const ADDVEHICLE = _Paths.ADDVEHICLE;
   static const SPLASHSCREEN = _Paths.SPLASHSCREEN;
   static const MANUAL_PAYMENT = _Paths.MANUAL_PAYMENT;
+  static const ADDPROFILE = _Paths.ADDPROFILE;
 }
 
 abstract class _Paths {
@@ -63,4 +64,5 @@ abstract class _Paths {
   static const ADDVEHICLE = '/addvehicle';
   static const SPLASHSCREEN = '/splashscreen';
   static const MANUAL_PAYMENT = '/manual-payment';
+  static const ADDPROFILE = '/addprofile';
 }

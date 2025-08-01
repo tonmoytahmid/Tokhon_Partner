@@ -67,6 +67,12 @@ class MyaccountView extends GetView<MyaccountController> {
               'content': AppConst.termsOfService
             });
           }),
+           _buildListTile(Icons.call, 'Support'.tr, () {
+            Get.toNamed(Routes.HTMLCONTENT, arguments: {
+              'title': 'Support'.tr,
+              'content': 'about_us_html'.tr,
+            });
+          }),
           _buildListTile(Icons.logout, 'Logout', () {
             globalController.logOut();
           }),
